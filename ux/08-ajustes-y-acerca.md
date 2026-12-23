@@ -1054,3 +1054,65 @@ Orden de secciones: Separación de voz · Sincronía automática (feature 10) ·
 - F5-J6. «Copiar información para soporte» incluye `aj.soporte.busqueda`.
 - F5-J7. Con un fallo de escritura simulado, la casilla vuelve a su valor y aparece `aj.rep.toast.error`.
 - F5-J8. Captura `docs/ux/revisiones/0.2.2-feature-5/ajustes-1280x800-100-{letras|letras-desactivada|letras-pendientes}.png`.
+
+## 0.2.3.1 · Almacenamiento y «Liberar espacio»
+
+Propuesta [044](../propuestas/044-canciones-que-ocupan-menos.md), [ADR 0032](../adr/0032-audio-segun-la-fuente-y-opus.md). Sección entre «Copia de seguridad» y «Acerca de».
+
+```text
+Almacenamiento
+Tus 21 canciones ocupan 1,4 GB. Quedan 12 GB libres en el disco.
+21 canciones guardan el audio sin comprimir. Si lo comprimes, liberas unos 1,1 GB sin diferencia apreciable al escucharlas.
+[Liberar espacio…]
+
+(en curso)
+Comprimiendo «Título»… 3 de 21 · 160 MB liberados
+[barra]
+Puedes seguir usando la app. Si la cierras, continúa cuando vuelvas a pulsar «Liberar espacio».   [Detener]
+```
+
+### Componentes e interacciones
+
+| Elemento | Comportamiento |
+|---|---|
+| **Liberar espacio…** | Abre el diálogo `aj.alm.dialogo` (foco en «Cancelar»). Solo aparece si hay algo que comprimir y no hay un proceso en curso. |
+| **Crear copia de seguridad…** (diálogo) | Cierra el diálogo y abre el de la copia de la biblioteca. No empieza la conversión. |
+| **Liberar espacio** (diálogo) | Empieza. Va canción a canción y sigue al salir de Ajustes. |
+| **Detener** | Para al momento; la canción que se estaba comprimiendo se queda como estaba. |
+| Canciones en uso | Se dejan para el final; si siguen en uso, no cambian y se dice en el resultado. |
+
+### Microcopy (0.2.3.1, Almacenamiento)
+
+| Clave | Texto |
+|---|---|
+| `aj.alm.titulo` | Almacenamiento |
+| `aj.alm.uso` | Tus {n} canciones ocupan {x}. Quedan {y} libres en el disco. · (n = 1) Tu canción ocupa {x}. … · sin dato del disco, solo la primera frase · (n = 0) Aún no tienes canciones. |
+| `aj.alm.ahorro` | {n} canciones guardan el audio sin comprimir. Si lo comprimes, liberas unos {x} sin diferencia apreciable al escucharlas. · (n = 1) Una canción guarda… |
+| `aj.alm.nada` | Todo el audio ya está comprimido. |
+| `aj.alm.boton` | Liberar espacio… |
+| `aj.alm.dialogo.titulo` | ¿Comprimir el audio de {n} canciones? · (n = 1) ¿Comprimir el audio de una canción? |
+| `aj.alm.dialogo.cuentas` | Pasarán de {x} a unos {y}. Tardará {t}. |
+| `aj.alm.dialogo.igual` | No cambian la letra, los tiempos, los cantantes ni el estilo. |
+| `aj.alm.dialogo.aviso` | No se puede deshacer, y las versiones anteriores de Shinobi Karaoke no podrán abrir estas canciones. Si tienes otro disco, haz antes una copia de seguridad. |
+| `aj.alm.dialogo.copia` | Crear copia de seguridad… |
+| `aj.alm.dialogo.cancelar` / `.confirmar` | Cancelar / Liberar espacio |
+| `aj.alm.progreso` | Comprimiendo «{título}»… {k} de {n} · {x} liberados |
+| `aj.alm.progreso.espera` | Preparando… |
+| `aj.alm.nota` | Puedes seguir usando la app. Si la cierras, continúa cuando vuelvas a pulsar «Liberar espacio». |
+| `aj.alm.detener` | Detener |
+| `aj.alm.fin` | Listo: has liberado {x}. |
+| `aj.alm.detenido` | Detenido: has liberado {x}. Puedes continuar cuando quieras. |
+| `aj.alm.espacio` | No queda espacio para seguir. Libera algo de sitio en el disco y vuelve a intentarlo. |
+| `aj.alm.error` | No se pudo terminar. Las canciones que faltan siguen como estaban. |
+| `aj.alm.omitidas` | Sin comprimir: {títulos, separados por comas}. Estaban en uso o su audio no se pudo comprobar; siguen como estaban. |
+
+### Accesibilidad
+
+El avance y el resultado están en una región `role="status"`; la barra lleva la etiqueta «Comprimiendo el audio».
+
+### Criterios de aceptación (0.2.3.1, Almacenamiento)
+
+- ALM-1. Con canciones en FLAC se ven el uso, el ahorro y el botón; sin ninguna, `aj.alm.nada` y ningún botón.
+- ALM-2. Cancelar el diálogo no cambia nada.
+- ALM-3. Al terminar, las canciones suenan igual, conservan la letra y la carpeta ya no tiene FLAC.
+- ALM-4. Detener o cerrar la app a mitad no daña ninguna canción; se puede continuar.

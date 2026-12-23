@@ -53,3 +53,4 @@ Ideas de mejora **todavía sin definir ni autorizar**. No forman parte del alcan
 | [041](041-anadir-cantantes-solo-desde-funciones.md) | Añadir cantantes solo desde Funciones, sin la franja de arrastre «cantante nuevo» | Prueba manual del usuario en Windows (2026-11-23) | Idea |
 | [042](042-carril-del-coro-opcional.md) | Carril del Coro opcional en la línea de tiempo | Prueba manual del usuario en Windows (2026-11-23) | Idea |
 | [043](043-fin-de-linea-tras-la-ultima-voz-antes-del-inicio-siguiente.md) | «Ajustar los silencios»: que el fin no corte la voz que sigue a una pausa interior | Prueba manual del usuario en Windows, con medidas (2026-11-23) | Idea |
+| [044](044-canciones-que-ocupan-menos.md) | Canciones que ocupan menos en el disco | Usuario (2026-12-23), con medidas | Aceptada |
