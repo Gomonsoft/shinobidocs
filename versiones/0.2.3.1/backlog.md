@@ -27,7 +27,7 @@ Además:
 
 ## 2. Cambios y arreglos
 
-Propuestas valoradas, pendientes de la decisión del usuario (valoración de diseño y técnica dentro de cada archivo):
+El usuario aprobó el 2026-12-23 hacer las cuatro propuestas en esta versión. Faltan sus respuestas a las «Preguntas para el usuario» de cada archivo (valoración de diseño y técnica incluidas); añadirá más features después:
 
 | Propuesta | Recomendación |
 |---|---|
