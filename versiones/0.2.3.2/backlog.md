@@ -12,3 +12,9 @@
 ## Por comprobar
 - CI en macOS y Linux.
 - Ensayo de instaladores desde `develop` y prueba del usuario antes de fusionar en `main` y etiquetar.
+
+## Arreglos de pruebas del CI (2026-12-23)
+- `ipc.spec.ts`: faltaba `almacenamiento` en la lista de claves del puente (0408).
+- `temas-biblioteca.spec.ts` (B16): abría el menú con la vista aún desplazándose.
+- `importar-lote.spec.ts:113`, intermitente desde la 0.2.3: el aviso «Se añadieron 3 canciones» tapaba «Descargar y añadir» y el puntero encima impedía que caducara. La prueba ahora lo cierra. En la app puede pasar lo mismo en una ventana baja: pendiente de decidir si los avisos deben apartarse.
+- `letras.spec.ts:627` y `DialogoImportarPaquete.test.tsx`: esperan a la vista montada y al foco. Causa probable, sin reproducir en local.
