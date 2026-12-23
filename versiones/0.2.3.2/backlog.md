@@ -18,3 +18,4 @@
 - `temas-biblioteca.spec.ts` (B16): abría el menú con la vista aún desplazándose.
 - `importar-lote.spec.ts:113`, intermitente desde la 0.2.3: el aviso «Se añadieron 3 canciones» tapaba «Descargar y añadir» y el puntero encima impedía que caducara. La prueba ahora lo cierra. En la app puede pasar lo mismo en una ventana baja: pendiente de decidir si los avisos deben apartarse.
 - `letras.spec.ts:627` y `DialogoImportarPaquete.test.tsx`: esperan a la vista montada y al foco. Causa probable, sin reproducir en local.
+- `AnadirCancion.lote.test.tsx` destapó un fallo de la app: al añadir un lote sin espacio, una consulta de espacio pedida antes y contestada tarde borraba el aviso. Corregido en `TablaLote.tsx`, con su prueba.
