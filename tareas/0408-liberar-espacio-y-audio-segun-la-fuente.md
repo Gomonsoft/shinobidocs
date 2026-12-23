@@ -13,7 +13,7 @@ Que cada canción ocupe unas cinco veces menos, también las que ya existen (pro
 - [x] Una fuente con pérdida se guarda tal como llegó y sus pistas salen en Opus.
 - [x] Ajustes › Almacenamiento convierte la biblioteca canción a canción (ALM-1 a ALM-4).
 - [x] Copias, paquetes, forma de onda, separación y exportación admiten los dos formatos.
-- [ ] Prueba manual en canciones reales.
+- [x] Prueba manual en canciones reales (usuario, 2026-12-23).
 
 ## Pruebas de feedback
 - Worker: `test_audio_opus.py` (0 muestras de desfase, copia alterada rechazada), importar, separar y picos.
