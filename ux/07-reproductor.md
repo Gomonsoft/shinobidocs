@@ -1037,7 +1037,8 @@ Cada parte tiene **su espacio en pantalla**: una **zona**, una franja horizontal
 | **Orden** | De arriba abajo: **Coro arriba del todo** (como en la referencia de coros del usuario: el coro por encima de la voz principal) y después Cantante 1, 2, 3, 4 **(provisional, 0170 n.º 4)**. Fijo en toda la canción: una zona nunca cambia de sitio. |
 | **Área y altura** | Las zonas se reparten la franja del **12 % al 86 %** del alto, separadas 0,3 × `S`. Las de cantante tienen el mismo alto; la de Coro, **la mitad** de una de cantante. Con 4 cantantes y coro, cada zona de cantante mide ≈ 14 % del alto: cabe una línea de dos renglones al 75 % de `S` (sin la siguiente). |
 | **Qué muestra cada zona** | Zona de cantante: la **línea en curso** de esa parte (la que suena; si no suena ninguna, la **próxima** de esa parte) y, debajo, si cabe entera, la **siguiente** de esa parte al 70 % (2 líneas). Zona de Coro: solo la línea en curso o próxima (1 línea). Ninguna línea ya cantada: al acabar, la línea sale de su zona (el «Cambio de línea» del tema: desplazamiento hacia arriba dentro de la zona, fundido o sin animación). |
-| **Quién canta ahora** | La zona que suena: línea al 100 % de opacidad con su barrido. Las demás: su próxima línea al **55 %** de opacidad (con el suelo de contraste de 0.2.2) y sin barrido. La diferencia se lee por opacidad, barrido e insignia, no solo por color. |
+| **Quién canta ahora** | La zona que suena: línea al 100 % de opacidad con su barrido. Todas las demás líneas, también la siguiente de la zona que suena, esperan al **35 %** (con el suelo de contraste de 0.2.2) y sin barrido. La diferencia se lee por opacidad, barrido e insignia, no solo por color. |
+| **Quién canta después** (0.2.3.1, propuesta 040) | La línea que entra en los próximos **2 s** y ya ocupa el sitio principal de su zona se **anuncia**: sube al **65 %** y su insignia, al 100 %, se **rellena** con el color de su parte. Vale con hueco o sin él, mientras canta otra parte y también si repite el mismo cantante; si su línea anterior acaba más tarde, se anuncia al acabar esta. Todos se anuncia en todas las zonas de cantante; el Coro, sin insignia, solo por opacidad. La cuenta, la barra y los puntos no cambian. |
 | **Tamaño** | `S` de siempre si cabe; si la línea en curso (hasta 2 renglones) no cabe en el alto de su zona, la zona usa `S_zona = alto de la zona / (2 × 1,2 + 0,7 × 1,2 si hay siguiente)`, con un mínimo del **75 % de `S`**; por debajo, la zona deja de mostrar la siguiente. Se calcula **una vez por canción y tamaño de ventana**, igual para todas las zonas de cantante (no por línea). |
 | **«Letra en pantalla» del tema** | En canciones con reparto, «Líneas a la vez» y «Líneas ya cantadas» no se aplican (cada zona muestra su línea y la siguiente); «Cambio de línea» sí, dentro de cada zona. El editor lo dice bajo esos controles (`edi.pantalla.zonas`). |
 | **«Varias voces: todas en un bloque»** | El tema puede elegir no usar zonas (`estilo.pantalla.zonas = "una"`, [ADR 0029](../adr/0029-reparto-de-la-letra-entre-cantantes-y-coro.md) §4 bis; control en [06](06-editor.md#023--feature-1--cantantes-por-línea), «Letra en pantalla»): entonces la canción con reparto se ve en el bloque único de 0.2.2 (con `N`, `P` y ancla), con los colores, las insignias y los paréntesis de esta sección. Por defecto, zonas. |
@@ -1048,7 +1049,7 @@ Cada parte tiene **su espacio en pantalla**: una **zona**, una franja horizontal
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
 │  zona Coro (mitad de alto)                                               │
-│                     (de puntillas)                                       │  ← próxima del coro, 55 %, sin insignia
+│                     (de puntillas)                                       │  ← próxima del coro, 35 %, sin insignia
 │  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─   │  (las zonas no tienen borde: la línea solo indica el reparto)
 │  zona Cantante 1                                                         │
 │         ╭A╮ ████████████████░░░░░░░░░░░░░░░░░░                           │  ← suena: 100 %, barrido en el color de Ana
@@ -1056,8 +1057,8 @@ Cada parte tiene **su espacio en pantalla**: una **zona**, una franja horizontal
 │                 ╭A╮ paso a paso, sin hacer ruido                         │  ← siguiente de Ana, 70 %
 │  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─   │
 │  zona Cantante 2                                                         │
-│                 ╭L╮ que nadie sabe de dónde llegó                        │  ← próxima de Luis, 55 %
-│                 ╭L╮ y la ciudad se queda sin voz                         │  ← siguiente de Luis, 70 % × 55 %
+│                 ╭L╮ que nadie sabe de dónde llegó                        │  ← próxima de Luis, 35 %
+│                 ╭L╮ y la ciudad se queda sin voz                         │  ← siguiente de Luis, 70 % de tamaño, 35 %
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -1073,21 +1074,21 @@ Cada parte tiene **su espacio en pantalla**: una **zona**, una franja horizontal
 | Barrido (lo ya cantado) | Color de lo ya cantado | En líneas de coro, el color del Coro | **Color de la parte** de la línea (Cantante 1 = color de lo ya cantado) |
 | Subrayado (0.2.2 · F2) | Color de lo ya cantado | El de la línea | El de la línea (el mismo que su barrido) |
 | Línea que acaba | Gris de la letra (0.2.2 · F1) | Sale de su zona pasando a gris (no se queda como «ya cantada») | Igual; la insignia también pasa a gris |
-| **Letra lista** (sin barrido) | Color de la letra | Líneas de coro enteras en el color del Coro | **Texto entero en el color de su parte** (decisión 9 de 0160); la que suena, al 100 %, y las demás zonas al 55 % |
+| **Letra lista** (sin barrido) | Color de la letra | Líneas de coro enteras en el color del Coro | **Texto entero en el color de su parte** (decisión 9 de 0160); la que suena, al 100 %; la anunciada, al 65 %, y las demás al 35 % |
 | Puntos ●●● y relleno de la barra de espera | Color de lo ya cantado (Letra lista: de la letra) | Color de la parte de la **línea que viene** | Color de la parte de la **línea que viene**: anuncian quién entra (decisión 10 de 0160). La pista de la barra y la cuenta 3·2·1 no cambian. |
 
 ### Señales que no dependen del color
 
-1. **Insignia de cantante** (solo con varios cantantes). Píldora a la izquierda del **primer renglón** de cada línea, con la **inicial** del cantante (o «A·L» / icono `users` para Todos) en el color de la letra y borde en el color de la parte. Las líneas de Coro **no** llevan insignia: las identifican los paréntesis. La insignia viaja con su línea (tamaño, opacidad y gris) y **no mueve el texto**: el texto sigue centrado y la insignia cuelga a su izquierda. Para que quepa, con varios cantantes el ancho máximo de línea baja del 88 % al **80 %** en toda la canción (también en la zona del coro, para que las formas sean estables). Medidas: sistema visual.
+1. **Insignia de cantante** (solo con varios cantantes). Píldora a la izquierda del **primer renglón** de cada línea, con la **inicial** del cantante (o «A·L» / icono `users` para Todos) en el color de la letra y borde en el color de la parte; al anunciarse o sonar su línea se rellena con ese color y su texto pasa a blanco o negro, lo que más contraste dé (0.2.3.1). Las líneas de Coro **no** llevan insignia: las identifican los paréntesis. La insignia viaja con su línea (tamaño, fundidos y gris; anunciada, va al 100 % aunque la línea esté al 65 %) y **no mueve el texto**: el texto sigue centrado y la insignia cuelga a su izquierda. Para que quepa, con varios cantantes el ancho máximo de línea baja del 88 % al **80 %** en toda la canción (también en la zona del coro, para que las formas sean estables). Medidas: sistema visual.
 2. **Paréntesis** en las líneas de coro, dibujados por la app (el texto guardado no cambia); si el texto ya empieza por «(» y acaba en «)», no se añaden otros. Forman parte del texto a efectos de renglones y barrido: se barren con la primera y la última palabra.
-3. **Zona** (posición fija por parte) y **opacidad** (la zona que suena, al 100 %; las demás, al 55 %).
+3. **Zona** (posición fija por parte) y **opacidad** (la línea que suena, al 100 %; la anunciada, al 65 %; las demás, al 35 %).
 
 ### Casos
 
 | Caso | Comportamiento |
 |---|---|
-| **Paso de un cantante a otro** | La línea que acaba sale de su zona (con el cambio de línea del tema) y la siguiente de esa parte sube a su sitio; a la vez, la zona que entra pasa de 55 % a 100 % en el inicio de su línea (en `D`, sin movimiento). Nada cambia de zona. |
-| **Dos líneas seguidas de la misma parte** | Sin hueco (menor que `D`): relevo de 0.2.2 dentro de la zona. **Con hueco**: no hay «dos tiempos»; al acabar la línea, sale y **la siguiente sube en el mismo cambio** a su sitio, donde espera al 55 % hasta su inicio (`subidaAlSalir`, [ADR 0029](../adr/0029-reparto-de-la-letra-entre-cantantes-y-coro.md) §4 bis: sin líneas ya cantadas, el «dos tiempos» dejaría vacío el sitio de la próxima). |
+| **Paso de un cantante a otro** | La línea que acaba sale de su zona (con el cambio de línea del tema) y la siguiente de esa parte sube a su sitio; a la vez, la línea que entra, ya anunciada, pasa de 65 % a 100 % en el inicio de su línea (en `D`, sin movimiento). Nada cambia de zona. |
+| **Dos líneas seguidas de la misma parte** | Sin hueco (menor que `D`): relevo de 0.2.2 dentro de la zona. **Con hueco**: no hay «dos tiempos»; al acabar la línea, sale y **la siguiente sube en el mismo cambio** a su sitio, donde espera al 35 % (65 % en sus 2 s previos) hasta su inicio (`subidaAlSalir`, [ADR 0029](../adr/0029-reparto-de-la-letra-entre-cantantes-y-coro.md) §4 bis: sin líneas ya cantadas, el «dos tiempos» dejaría vacío el sitio de la próxima). |
 | **Zona sin más líneas** | Queda vacía hasta el final (no se recolocan las demás). |
 | **Línea de dos renglones** | Insignia junto al primer renglón; el segundo, sin insignia. Si con la siguiente no cabe en la zona, la siguiente no se dibuja (nunca una línea cortada). |
 | **Barrido palabra a palabra** | Igual, en el color de la parte. |
@@ -1110,7 +1111,7 @@ Sin textos nuevos (las insignias son iniciales del nombre de cada cantante).
 
 - C1-R1. Una canción sin reparto da el mismo modelo de fotograma que en 0.2.2 en 50 instantes (test de regresión del modelo), con el ancho de línea al 88 %.
 - C1-R2. Un dueto con coro tiene tres zonas (Coro, Cantante 1 y Cantante 2, de arriba abajo) dentro del 12 %–86 % del alto, con la del coro a la mitad del alto de las otras y una sola línea; ninguna zona cambia de posición en toda la canción (test geométrico en 50 instantes a 1920 × 1080 y 1280 × 720). Un solo cantante con coros tiene dos zonas; un trío sin coro, tres.
-- C1-R3. Mientras canta Luis, su zona muestra su línea al 100 % con el barrido en el color de su ranura, la insignia «L» y, si está activo, el subrayado de su color; la zona de Ana muestra su próxima línea al 55 % sin barrido; el texto sin cantar de las dos es el color de la letra.
+- C1-R3. Mientras canta Luis, su zona muestra su línea al 100 % con el barrido en el color de su ranura, la insignia «L» y, si está activo, el subrayado de su color; la zona de Ana muestra su próxima línea al 35 % (65 % si entra en menos de 2 s) sin barrido; el texto sin cantar de las dos es el color de la letra.
 - C1-R4. Una línea de Todos se dibuja a la vez en la zona de cada cantante, con el barrido en el color de Todos e insignia «A·L» (con 3 cantantes, el icono `users`); dos cantantes «Ana» y «Alba» llevan «An» y «Al».
 - C1-R5. Una línea de coro se dibuja en la zona del coro, entre paréntesis y sin insignia; «(de puntillas)» guardado con paréntesis no se dibuja con dos.
 - C1-R6. Con varios cantantes, ninguna línea pasa del 80 % del ancho; con 4 cantantes y coro, la línea que suena mide al menos el 75 % de `S` y ninguna línea se dibuja cortada ni fuera de su zona.
@@ -1119,7 +1120,9 @@ Sin textos nuevos (las insignias son iniciales del nombre de cada cantante).
 - C1-R9. En un hueco antes de una línea de Luis, los indicadores de espera se dibujan en la zona de Luis, en su color; antes de una línea de Todos, una sola vez, en la zona del Cantante 1 y en el color de Todos; la cuenta 3·2·1 no cambia de forma.
 - C1-R10. «Líneas a la vez» y «Líneas ya cantadas» del tema no cambian nada en una canción con reparto en zonas; «Cambio de línea» sí (dentro de cada zona). Con «Todas en un bloque» en el tema, la canción se ve con el modelo de bloque de 0.2.2 (mismo fotograma que una sin reparto salvo colores, insignias y paréntesis).
 - C1-R11. La vista previa del editor, el reproductor, la ventana secundaria y un fotograma exportado dan el mismo modelo (zonas, colores, insignias, paréntesis) en el mismo instante (test compartido, amplía F1-R23).
-- C1-R12. Capturas en `docs/ux/revisiones/0.2.3-feature-1/`, nombre `reproductor-{ancho}x{alto}-{estado}.png` a 1920 × 1080 y 1280 × 720: `duo-canta-1`, `duo-canta-2`, `duo-todos`, `duo-coro`, `solo-coros`, `cuarteto-coro`, `letra-lista-duo`, `espera-zona`, `escala-de-grises` (filtro de grises sobre `duo-canta-2`), y `cuatro-tercios-duo` a 1440 × 1080.
+- C1-R12. Capturas en `docs/ux/revisiones/0.2.3-feature-1/`, nombre `reproductor-{ancho}x{alto}-{estado}.png` a 1920 × 1080 y 1280 × 720: `duo-canta-1`, `duo-anuncia` (0.2.3.1), `duo-canta-2`, `duo-todos`, `duo-coro`, `solo-coros`, `cuarteto-coro`, `letra-lista-duo`, `espera-zona`, `escala-de-grises` (filtro de grises sobre `duo-canta-2`), y `cuatro-tercios-duo` a 1440 × 1080.
+- C1-R13 (0.2.3.1). A más de 2 s de su inicio, la próxima línea de una zona está al 35 % con la insignia sin relleno; en los 2 s previos, al 65 % con la insignia rellena al 100 %; al empezar sube al 100 %. Ningún cambio da saltos (salvo con movimiento reducido, que es instantáneo).
+- C1-R14 (0.2.3.1). Mientras suena una línea, la siguiente de su misma zona está al 35 %: nunca destaca más que la anunciada de otra zona.
 
 **Verificación manual** (guía de 0.2.3): un dúo real cantado por dos personas en una TV a 5 m: ¿cada uno sabe a tiempo cuándo entra mirando solo su zona?; las insignias se leen a esa distancia; un cuarteto a 3–4 m; la paleta predeterminada con un simulador de deuteranopía.
 
@@ -1131,7 +1134,7 @@ La disposición por zonas no cambia: lo único nuevo es que **varias zonas puede
 
 | Aspecto | Comportamiento |
 |---|---|
-| **Varias zonas activas** | Cada zona cuya línea suena está al 100 % y barre con **sus** tiempos; las que no, al 55 %. |
+| **Varias zonas activas** | Cada zona cuya línea suena está al 100 % y barre con **sus** tiempos; las demás líneas, al 35 %, o al 65 % si se anuncian. |
 | **Coro que acompaña** | El coro barre en su zona mientras la voz principal barre en la suya (el caso de la referencia de coros del usuario). |
 | **Todos con solape** | No aplica: Todos ya ocupa las zonas de todos los cantantes; una línea de un cantante no puede solaparse con una de Todos (lo impide el editor). |
 | **Indicadores de espera** | Solo cuando **ninguna** zona suena; en la zona de la próxima línea. |

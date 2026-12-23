@@ -1,6 +1,6 @@
 # 040 — Anticipar en pantalla quién canta después
 
-- Estado: Idea
+- Estado: Hecha en 0.2.3.1 ([0403](../tareas/0403-anticipar-quien-canta-despues.md))
 - Origen: prueba manual del usuario en Windows con un dúo real (2026-11-23), guía [Feature 1 · Cantantes por línea](../Test-manuales/0.2.3/feature-1-cantantes-por-linea.md), caso 4 (legibilidad); nota [incidencias-2026-11-23-windows](../Test-manuales/0.2.3/incidencias-2026-11-23-windows.md), M-1
 - Fecha: 2026-11-23
 - Relacionadas: spec [07 · Feature 1](../ux/07-reproductor.md#023--feature-1--cantantes-por-línea-en-pantalla) («Disposición por zonas», C1-R2 a C1-R8), pregunta [0360](../preguntas/0360-indicadores-de-espera-sobre-la-linea-en-una-zona-y-tamano-del-coro.md), ADR [0029](../adr/0029-reparto-de-la-letra-entre-cantantes-y-coro.md)
@@ -87,4 +87,8 @@ Resaltar por adelantado la parte que canta a continuación: durante el hueco ant
 
 ## Decisión
 
-(la rellena el usuario o la sesión principal con su respuesta)
+Usuario, 2026-12-23: hacerla, con otros niveles. En vez de subir mucho a quien entra, se atenúa más a los que no cantan:
+
+- cantando, 100 % con barrido; entra en 2 s, 65 %; en espera, 35 %, con el suelo de contraste 3:1;
+- la insignia se rellena con el color de su parte y va al 100 % al anunciarse y mientras suena;
+- vale también si repite el mismo cantante. Sin parpadeos ni movimiento.

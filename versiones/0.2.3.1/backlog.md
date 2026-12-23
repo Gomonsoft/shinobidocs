@@ -31,7 +31,7 @@ El usuario aprobó el 2026-12-23 hacer las cuatro propuestas en esta versión. F
 
 | Propuesta | Recomendación |
 |---|---|
-| 040 · Anticipar quién canta después | Hacerla: 2 s antes, la línea y su insignia suben de opacidad |
+| 040 · Anticipar quién canta después | **Hecha** ([0403](../../tareas/0403-anticipar-quien-canta-despues.md)): cantando 100 %, entra en 2 s 65 % con la insignia rellena, en espera 35 % |
 | 041 · Cantantes solo desde Funciones | Hacerla: quitar la franja «cantante nuevo» (la causa de I-1 ya se encontró) |
 | 042 · Carril del Coro opcional | Hacerla sin casilla: el carril aparece cuando hay líneas de coro |
 | 043 · Fin tras la voz que sigue a una pausa | Hacerla con la regla E2, tras medirla en las canciones de Windows |

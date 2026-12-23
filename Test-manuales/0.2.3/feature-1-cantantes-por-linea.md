@@ -67,6 +67,7 @@ Criterios: C1-R2 a C1-R8.
 | 4.3 | Haz una captura de pantalla del dúo y pásala por el simulador de deuteranopía. | Con los colores predeterminados, se sigue sabiendo quién canta por la zona y la insignia. Sé atento a lo ya cantado en el cian de Luis: se ha visto poco distinto del blanco de lo que falta. Anótalo. | ☐ |
 | 4.4 | Repite 4.1 en una ventana de 1440 × 1080 (4:3). | La línea más ancha con su insignia cabe y ninguna se corta. | ☐ |
 | 4.5 | Reproduce con «Todas en un bloque» elegido en Estilo › Letra en pantalla › «Varias voces». | Un solo bloque como en 0.2.2, cada línea en el color de su parte, con insignia. | ☐ |
+| 4.6 | (0.2.3.1) Canta un dúo real desde 5 m mirando solo tu zona. | Unos 2 s antes de tu línea se rellena tu insignia y la línea se aclara un poco: sabes que te toca. Las líneas en espera, más apagadas, aún se pueden leer. Anota si 35 % es poco o si 2 s es pronto o tarde. | ☐ |
 
 ### 5. Ventana secundaria
 

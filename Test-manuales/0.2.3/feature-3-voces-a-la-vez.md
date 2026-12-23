@@ -38,7 +38,7 @@ Criterios: C1S-R1, C1S-R2, C1S-R4.
 | # | Paso | Resultado esperado | OK |
 |---|---|---|---|
 | 2.1 | En tu dúo real, marca las respuestas que se cruzan con un cantante distinto y extiende los fines con los tiradores hasta donde suena de verdad. Anota cuánto cuesta. | Los solapes se guardan sin avisos raros. | ☐ |
-| 2.2 | Reprodúcelo a pantalla completa y míralo desde 5 m, con el audio. | Cada voz barre en su zona a la vez que la otra; la que canta ahora está al 100 % y la que espera al 55 %. Se sigue sin perder el hilo. Anota si con tres barridos a la vez (dos cantantes y coro) la pantalla se siente cargada. | ☐ |
+| 2.2 | Reprodúcelo a pantalla completa y míralo desde 5 m, con el audio. | Cada voz barre en su zona a la vez que la otra; la que canta ahora está al 100 % y la que espera, mucho más atenuada (35 %). Se sigue sin perder el hilo. Anota si con tres barridos a la vez (dos cantantes y coro) la pantalla se siente cargada. | ☐ |
 | 2.3 | Mira lo ya cantado de cada voz durante un solape. | El color de lo ya cantado es exactamente el de su parte: no se mezcla, aclara ni apaga por sonar a la vez (revisión del diseñador, C1S-R4). Compáralo con el mismo color cuando no hay solape. | ☐ |
 | 2.4 | Mira un hueco largo justo después de un solape. | Los indicadores de espera salen solo cuando no suena ninguna zona, una vez, en la primera zona. | ☐ |
 | 2.5 | Reproduce en una ventana de 1280 × 720 y de 1920 × 1080. | Las insignias se leen y ninguna línea se corta. | ☐ |
