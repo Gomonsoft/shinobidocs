@@ -11,7 +11,7 @@
 | **3 · Regresión completa** | Toda la suite Vitest y todos los E2E (secundarios incluidos) en Windows, macOS y Linux.                                                                              | CI de GitHub (`.github/workflows/ci.yml`) | En cada push y PR a `develop`/`main`, y en el PR borrador de la fase                           | — (CI)                                               |
 | **4 · Manual**             | Lo que no conviene automatizar o necesita hardware real: dos pantallas, audio por HDMI, Wayland, sensaciones de uso, capturas.                                       | Usuario                                   | Al cerrar la fase o la feature                                                                 | Guías en [`Test-manuales/`](Test-manuales/README.md) |
 
-Siempre, antes de dar una tarea por terminada: `npm run typecheck`, `npm run lint` y `npm run format:check` (baratos y sin ejecutar la app).
+Siempre, antes de dar una tarea por terminada: `npm run typecheck`, `npm run lint` y `npm run format:check` (con Bun, unos segundos y sin ejecutar la app). El CI los contrasta con `npm run calidad:referencia` (Prettier, ESLint y `tsc`, [ADR 0031](adr/0031-bun-para-tipos-lint-y-formato.md)).
 
 ### Pruebas críticas y secundarias
 

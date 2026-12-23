@@ -36,6 +36,8 @@ El usuario aprobó el 2026-12-23 hacer las cuatro propuestas en esta versión. F
 | 042 · Carril del Coro opcional | **Hecha** ([0405](../../tareas/0405-carril-del-coro-solo-con-lineas.md)): aparece solo con líneas de coro |
 | 043 · Fin tras la voz que sigue a una pausa | **Hecha** ([0406](../../tareas/0406-fin-tras-la-ultima-voz.md)) con la regla E2, medida en las canciones de Windows. Falta escucharla en canciones reales |
 
+Herramientas: tipos, lint y formato con Bun ([0407](../../tareas/0407-bun-para-tipos-lint-y-formato.md), [ADR 0031](../../adr/0031-bun-para-tipos-lint-y-formato.md)). **Hecha**; falta ver el CI en los tres sistemas.
+
 Arreglos conocidos:
 - Pruebas intermitentes del CI (ninguna reproduce en local): Vitest `LetraElegida.test.tsx`, `DialogoImportarPaquete.test.tsx`, `Editor.exportar.test.tsx` (EX7), `main/copias/copias.test.ts` y `main/runtime/falso/falso.test.ts` (Windows, 5 s); E2E `importar-lote.spec.ts:113`, `importar-youtube.spec.ts:385`, `exportacion-captura.spec.ts:89` a 640 × 480 (Windows), `editor.spec.ts:456`. El CI no guarda capturas ni trazas de los fallos: añadirlas como artefacto.
 - Pantalla de error: botón «Abrir la carpeta de registros» y límite de la ventana de exportación (pregunta 0399); gancho de prueba `info.pruebas` (pregunta 0400).

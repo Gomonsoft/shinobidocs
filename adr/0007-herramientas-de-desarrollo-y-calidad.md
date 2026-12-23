@@ -1,6 +1,6 @@
 # 0007 — Herramientas de desarrollo y calidad: npm + Vitest + ESLint/Prettier + Zod (app) y uv + pytest + ruff (worker)
 
-- Estado: Aceptado
+- Estado: Aceptado (tipos, lint y formato, revisados por [0031](0031-bun-para-tipos-lint-y-formato.md))
 - Fecha: 2026-11-03
 - Paso del pipeline: 0 (transversal)
 
