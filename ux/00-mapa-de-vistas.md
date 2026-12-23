@@ -23,6 +23,7 @@ Diálogos transversales (definidos en las specs que los originan): aviso legal d
 Pantalla transversal de emergencia (0.2.3): [Pantalla de error de la interfaz](#pantalla-de-error-de-la-interfaz), cuando una vista o la ventana falla al dibujarse.
 
 ### 0.2.0, fase 3 · Temas y biblioteca
+- **Biblioteca** (02, propuesta 045): el buscador vive en la barra superior, siempre visible, y los resultados por letra salen aparte en «En la letra»; «Agrupar» y «Pendientes de ti» son menús.
 - **Biblioteca** (02): «Agrupar por» Sin agrupar / Artista / Álbum, búsqueda en título, artista y álbum, modo selección con «Aplicar tema…» y [Tema…] en los encabezados de artista y álbum.
 - **Editor › Estilo** (06): sección «Tema» (Temas definidos / Tema personalizado, procedencia, editar, guardar como, renombrar, duplicar, eliminar, tema del álbum o artista).
 - **Ajustes › Temas** (08): tema predeterminado y lista completa del catálogo. Es el único lugar con todos los temas; el aspecto de un tema se edita solo desde el editor.

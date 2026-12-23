@@ -11,11 +11,11 @@
 | **3 · Regresión completa** | Toda la suite Vitest y todos los E2E (secundarios incluidos) en Windows, macOS y Linux.                                                                              | CI de GitHub (`.github/workflows/ci.yml`) | En cada push y PR a `develop`/`main`, y en el PR borrador de la fase                           | — (CI)                                               |
 | **4 · Manual**             | Lo que no conviene automatizar o necesita hardware real: dos pantallas, audio por HDMI, Wayland, sensaciones de uso, capturas.                                       | Usuario                                   | Al cerrar la fase o la feature                                                                 | Guías en [`Test-manuales/`](Test-manuales/README.md) |
 
-Siempre, antes de dar una tarea por terminada: `npm run typecheck`, `npm run lint` y `npm run format:check` (baratos y sin ejecutar la app).
+Siempre, antes de dar una tarea por terminada: `npm run typecheck`, `npm run lint` y `npm run format:check` (con Bun, unos segundos y sin ejecutar la app). El CI los contrasta con `npm run calidad:referencia` (Prettier, ESLint y `tsc`, [ADR 0031](adr/0031-bun-para-tipos-lint-y-formato.md)).
 
 ### Pruebas críticas y secundarias
 
-- **Críticas** (`@critico`): solo las del flujo principal. Viven en `app/e2e/criticos/` y las mantiene el agente `qa`. Si un crítico falla, la tarea no está terminada.
+- **Críticas** (`@critico`): solo las del flujo principal. Viven en `app/e2e/criticos/` y las mantiene el agente principal. Si un crítico falla, la tarea no está terminada.
 - **Secundarias**: el resto de los E2E (`app/e2e/*.spec.ts`), que prueban features que usan esas pantallas (temas, separación con errores, YouTube, layout del editor, etc.). Los agentes no las ejecutan en bloque: solo las que su tarea crea o modifica (nivel 2). El CI las ejecuta todas (nivel 3).
 
 ### Comandos de feedback
@@ -31,10 +31,10 @@ Siempre, antes de dar una tarea por terminada: `npm run typecheck`, `npm run lin
 
 1. **Feedback, no cobertura.** Escribe el test más pequeño que te diga si lo que implementas funciona. Prefiere Vitest (lógica pura, `main/`, componentes con dobles) a E2E.
 2. **E2E solo si aporta feedback que Vitest no da**: integración real entre procesos o ventanas, protocolo, IPC por rol, arranque. Una spec por feature como máximo, con los escenarios imprescindibles.
-3. **No ejecutes la suite E2E completa ni `npm test` completo** salvo que el usuario o la sesión principal lo pidan. La regresión es del CI.
+3. **No ejecutes la suite E2E completa ni `npm test` completo** salvo que el usuario lo pida. La regresión es del CI.
 4. Si un test ajeno falla en `test:cambios`, comprueba si lo rompe tu cambio. Si no es tuyo (entorno, inestabilidad), anótalo en las notas de la tarea y sigue.
 5. Lo que solo se puede comprobar a mano (hardware, varios monitores, sensación visual) **no es una tarea de agente**: se añade a la guía manual de la fase en `Test-manuales/`.
-6. Las capturas de revisión visual solo se toman cuando la spec UX las pide para una revisión del diseñador.
+6. Las capturas de revisión visual solo se toman cuando la spec UX las pide para una revisión de diseño.
 7. **Reintentos de foco con `requestAnimationFrame`**: los que viven a nivel de módulo (p. ej. `enfocarCuando`) sobreviven al test que los lanzó y pueden robar el foco al siguiente. Mantén un solo enfoque pendiente a la vez y no dependas en una prueba de reintentos de otra.
 8. **Specs con sesión de reproducción abierta**: no cierres la app con `app.close()` (main pide confirmación de salida, 0189, y la prueba agota el tiempo en el `finally`, también en macOS). Usa `salirSinConfirmar(app)` de `e2e/salir.ts`.
 9. **Texto solo para lectores de pantalla**: usa siempre la clase compartida `soloLector` de `componentes/componentes.module.css` (en otro módulo, `composes: soloLector from '…/componentes.module.css'`). No copies `position:absolute; width:1px; height:1px` sin `top:0; left:0`: su posición estática cae al final del flujo y añade 1 px de scroll de página (regresión de las fases 4 y 6, vista en el CI de `alpha-2`). La suite crítica comprueba `scrollHeight ≤ innerHeight` en la Biblioteca y en el Editor; si falla, busca el último elemento oculto del documento.
@@ -45,14 +45,14 @@ Siempre, antes de dar una tarea por terminada: `npm run typecheck`, `npm run lin
 ## Regresión en el CI
 
 - Cada fase abre pronto un **PR borrador** de `fase/0.2.0-N-…` a `develop`; cada push ejecuta `ci.yml` completo.
-- La sesión principal lee los fallos (`gh run list`, `gh run view --log-failed`) y el agente `qa` los clasifica: regresión de la fase (vuelve a la tarea responsable), inestable (se marca y se corrige aparte) o de entorno.
+- El agente principal lee los fallos (`gh run list`, `gh run view --log-failed`) y los clasifica: regresión de la fase (vuelve a la tarea responsable), inestable (se marca y se corrige aparte) o de entorno.
 - Los criterios de cierre de la fase exigen el CI en verde, no ejecuciones locales completas.
 
 ## Responsables
 
-- **`qa`**: mantiene los críticos y esta estrategia, clasifica fallos del CI, escribe las guías manuales y propone qué pruebas de feedback necesita cada tarea. Ver `.claude/agents/qa.md`.
-- **`arquitecto`**: en cada tarea indica en «Pruebas de feedback» los tests mínimos y qué va a la guía manual.
-- **`programador`**: escribe y ejecuta las pruebas de feedback de su tarea (niveles 1 y 2).
+- **Agente principal**: define, escribe y ejecuta las pruebas de feedback de cada tarea (niveles 1 y 2), mantiene los críticos y esta estrategia, clasifica los fallos del CI y escribe las guías manuales (skill `pruebas-y-ci`).
+- **CI**: regresión completa (nivel 3).
+- **Usuario**: guías manuales (nivel 4).
 
 ## Inventario
 

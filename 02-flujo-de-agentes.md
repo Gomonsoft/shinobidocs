@@ -1,37 +1,26 @@
-# Flujo de trabajo entre agentes
+# Flujo de trabajo
 
-El proyecto se construye con cuatro agentes del proyecto (definidos en `.codex/agents/` para Codex y `.claude/agents/` para Claude Code), coordinados desde la sesión principal:
+Un solo agente principal lleva cada tarea de principio a fin: decide, diseña, implementa y verifica. Las reglas están en `AGENTS.md` (raíz de la app) y los procedimientos, en `.claude/skills/`:
 
-| Agente | Rol | Escribe en |
-|--------|-----|------------|
-| `arquitecto` | Decisiones tecnológicas, arquitectura, desglose de tareas | `docs/adr/`, `docs/arquitectura.md`, `docs/tareas/`, respuestas en `docs/preguntas/` |
-| `disenador-ux` | Vistas, flujos, wireframes, sistema visual, microcopy | `docs/ux/`, respuestas en `docs/preguntas/` |
-| `programador` | Implementación de tareas | Código del proyecto, notas en `docs/tareas/`, preguntas en `docs/preguntas/` |
-| `qa` | Suite crítica del flujo principal, pruebas de feedback, clasificación de fallos del CI y guías manuales | `app/e2e/criticos/`, `docs/pruebas.md`, `docs/Test-manuales/` |
+| Skill | Cuándo | Escribe en |
+|---|---|---|
+| `decision-tecnica` | Elegir tecnología, cambiar la arquitectura, desglosar una versión | `docs/adr/`, `docs/arquitectura.md`, `docs/tareas/` |
+| `spec-ux` | Antes de crear o cambiar una vista | `docs/ux/` |
+| `pruebas-y-ci` | Suite crítica, fallos del CI y guías manuales | `app/e2e/criticos/`, `docs/pruebas.md`, `docs/Test-manuales/` |
 
-```mermaid
-flowchart TD
-    U[Usuario] --> S[Sesión principal]
-    S --> AR[arquitecto]
-    S --> UX[disenador-ux]
-    AR <-->|preguntas/| UX
-    AR -->|tareas/ + adr/| P[programador]
-    UX -->|ux/| P
-    P -->|preguntas/| AR
-    P -->|preguntas/| UX
-    S --> QA[qa]
-    QA -->|Test-manuales/ + críticos| U
-```
+> Hasta la 0.2.3 el trabajo se repartía entre cuatro agentes (`arquitecto`, `disenador-ux`, `programador` y `qa`). Los documentos anteriores conservan esos nombres como registro histórico. Una pregunta abierta dirigida a uno de esos roles la resuelve ahora el agente principal.
 
-> Los subagentes no se invocan entre sí directamente: **se comunican a través de `docs/`**. La sesión principal lee las preguntas abiertas y lanza al agente destinatario para que responda.
+## Ciclo de una versión
+1. Decidir lo técnico que falte (ADR) y escribir o actualizar las specs afectadas.
+2. Desglosar la versión en tareas y añadirlas a su backlog.
+3. Implementar tarea a tarea en la rama de la versión, con las pruebas de feedback mínimas ([estrategia de pruebas](pruebas.md)).
+4. Revisar el diff en un contexto nuevo (`/code-review` en Claude Code) cuando el cambio lo merezca.
+5. El CI ejecuta la regresión completa; se clasifican y corrigen sus fallos.
+6. Escribir la guía manual de la versión, que ejecuta el usuario, y registrar ambos resultados en `docs/versiones/<versión>/`.
 
-## Ciclo por cada paso del pipeline
-1. **Arquitecto** decide la tecnología del paso → ADR.
-2. **Diseñador UX** define las vistas afectadas → spec en `docs/ux/` (consultando restricciones de los ADRs).
-3. **Arquitecto** desglosa en tareas → `docs/tareas/`, enlazando ADRs y specs.
-4. **Programador** implementa tarea a tarea, con pruebas de feedback mínimas ([estrategia de pruebas](pruebas.md)). Dudas → `docs/preguntas/`.
-5. **QA** escribe la guía manual de la fase en `docs/Test-manuales/` y mantiene los críticos.
-6. Sesión principal enruta preguntas abiertas al agente correspondiente y, si son de producto, al usuario.
+Hay un PR por versión hacia `develop`, y uno de `develop` hacia `main` solo para publicar. Cada commit, push, PR, fusión y etiqueta se pregunta antes. Detalle: [flujo de Git](workflow.md).
+
+Las preguntas son solo para el usuario: las dudas técnicas o de interfaz las resuelve el agente y las documenta en el ADR, la spec o la tarea.
 
 ## Formato de tarea — `docs/tareas/NNNN-titulo.md`
 ```markdown
@@ -51,14 +40,13 @@ flowchart TD
 - Críticos: sí/no (si toca el flujo principal, `main/`, `preload/` o `shared/`).
 - Manual: qué pasa a la guía de `docs/Test-manuales/`.
 ## Notas de implementación
-(las rellena el programador al terminar)
+(se rellenan al terminar)
 ```
 
 ## Formato de pregunta — `docs/preguntas/NNNN-titulo.md`
 ```markdown
 # NNNN — Pregunta breve
-- De: programador | arquitecto | disenador-ux
-- Para: arquitecto | disenador-ux | usuario
+- Para: usuario
 - Estado: Abierta | Respondida
 - Bloquea: tarea NNNN (o "no")
 
@@ -67,12 +55,3 @@ flowchart TD
 ## Opción provisional tomada (si no bloquea)
 ## Respuesta
 ```
-
-## Cómo se trabaja en cada fase
-
-1. El arquitecto desglosa la fase en tareas según el plan de la versión.
-2. El diseñador UX prepara o actualiza las specs afectadas.
-3. El programador implementa las tareas en una rama `fase/0.2.0-N-<nombre>` creada desde `develop`.
-4. Pronto se abre un PR borrador de la rama a `develop`: el CI ejecuta la regresión completa en cada push y `qa` clasifica sus fallos. Los agentes solo ejecutan las pruebas de feedback (niveles 1 y 2 de [pruebas](pruebas.md)).
-5. El usuario ejecuta la guía manual de la fase (`docs/Test-manuales/`). Se registran el resultado del CI y de la guía en el informe de fase.
-6. Se marca el PR como listo con el informe para cerrar la fase. Al cerrar la versión se abre un PR de `develop` a `main` y, tras fusionarlo, se crea el tag `v0.2.0-alpha`. Véase el [flujo de Git](workflow.md).

@@ -17,25 +17,25 @@ Por eso los documentos citan las rutas tal como se ven desde la app: `docs/adr/�
 | **Producto** | | |
 | [00-vision-y-alcance.md](00-vision-y-alcance.md) | Qué es la app y qué entra en cada versión | Usuario |
 | [roadmap.md](roadmap.md) | Estado de las versiones | — |
-| [versiones/](versiones/) | Por versión: plan, backlog, informes de fase y feedback | Arquitecto |
-| [propuestas/](propuestas/) | Ideas fuera del alcance, una por archivo, y propuestas de diseño | Todos |
+| [versiones/](versiones/) | Por versión: plan, backlog, informes de fase y feedback | Agente principal |
+| [propuestas/](propuestas/) | Ideas fuera del alcance, una por archivo, y propuestas de diseño | Agente principal |
 | [pendientes-usuario/](pendientes-usuario/) | Gestiones que solo puede hacer el usuario (firma de código, cuentas) | Usuario |
 | **Técnica** | | |
-| [arquitectura.md](arquitectura.md) | Visión técnica global | Arquitecto |
-| [01-pipeline.md](01-pipeline.md) | Pasos del pipeline | Arquitecto |
-| [adr/](adr/) | Decisiones de arquitectura (ADR) | Arquitecto |
-| [spikes/](spikes/) | Pruebas de concepto desechables, con su código | Arquitecto |
+| [arquitectura.md](arquitectura.md) | Visión técnica global | Agente principal |
+| [01-pipeline.md](01-pipeline.md) | Pasos del pipeline | Agente principal |
+| [adr/](adr/) | Decisiones de arquitectura (ADR) | Agente principal |
+| [spikes/](spikes/) | Pruebas de concepto desechables, con su código | Agente principal |
 | **Diseño** | | |
-| [ux/](ux/) | Mapa de vistas, una spec por vista y sistema visual | Diseñador UX |
-| [ux/revisiones/](ux/revisiones/) | Capturas de revisión de cada fase | Diseñador UX / QA |
+| [ux/](ux/) | Mapa de vistas, una spec por vista y sistema visual | Agente principal |
+| [ux/revisiones/](ux/revisiones/) | Capturas de revisión de cada fase | Agente principal |
 | **Trabajo** | | |
-| [02-flujo-de-agentes.md](02-flujo-de-agentes.md) | Cómo colaboran los agentes y formatos de tareas y preguntas | — |
-| [tareas/](tareas/) | Tareas de implementación, numeradas | Arquitecto (crea) / Programador (ejecuta) |
-| [preguntas/](preguntas/) | Dudas entre agentes y para el usuario, numeradas | Todos |
+| [02-flujo-de-agentes.md](02-flujo-de-agentes.md) | Flujo de trabajo del agente principal y formatos de tareas y preguntas | — |
+| [tareas/](tareas/) | Tareas de implementación, numeradas | Agente principal |
+| [preguntas/](preguntas/) | Dudas para el usuario, numeradas (las antiguas, también entre agentes) | Agente principal |
 | [workflow.md](workflow.md) | Ramas, PR, los dos repositorios y publicación | — |
 | **Calidad** | | |
-| [pruebas.md](pruebas.md) | Qué pruebas se pasan y cuándo | QA |
-| [Test-manuales/](Test-manuales/) | Guías de verificación manual y sus ejecuciones | QA |
+| [pruebas.md](pruebas.md) | Qué pruebas se pasan y cuándo | Agente principal |
+| [Test-manuales/](Test-manuales/) | Guías de verificación manual y sus ejecuciones | Agente principal |
 
 ## Qué no está aquí
 

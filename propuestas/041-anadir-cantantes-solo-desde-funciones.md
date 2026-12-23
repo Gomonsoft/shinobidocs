@@ -1,6 +1,6 @@
 # 041 — Añadir cantantes solo desde Funciones, sin la franja «Suelta aquí para un cantante nuevo»
 
-- Estado: Idea
+- Estado: Hecha (0.2.3.1)
 - Origen: prueba manual del usuario en Windows con un dúo real (2026-11-23), guía [Feature 1 · Cantantes por línea](../Test-manuales/0.2.3/feature-1-cantantes-por-linea.md), caso 2 (arrastre entre carriles, paso 2.4); nota [incidencias-2026-11-23-windows](../Test-manuales/0.2.3/incidencias-2026-11-23-windows.md), M-2
 - Fecha: 2026-11-23
 - Relacionadas: spec [06 · Feature 1](../ux/06-editor.md#023--feature-1--cantantes-por-línea) (C1-E14, C1-E15), ADR [0029](../adr/0029-reparto-de-la-letra-entre-cantantes-y-coro.md), incidencia I-1 de la misma nota
@@ -80,3 +80,7 @@ Quitar la franja de destino «cantante nuevo» del arrastre. Los cantantes se a�
 ## Decisión
 
 (la rellena el usuario o la sesión principal con su respuesta)
+
+## Decisión
+
+Aceptada por el usuario con las opciones recomendadas (2026-12-23). Se crean cantantes solo en Funciones: sin franja al arrastrar y sin «+ Añadir cantante» en el menú. Tarea [0404](../tareas/0404-cantantes-solo-desde-funciones.md).

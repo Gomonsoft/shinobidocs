@@ -488,18 +488,18 @@ Valores calculados a mano con la fórmula WCAG (orientativos); el test de C1-E19
 | Tamaño en la zona del coro | **Estable por canción y ventana** (revisión 2026-11-23, 0360): `S_coro = máx(0,5 × S, mín(S_zona, alto de la zona del coro / 3,3))`, donde 3,3 = dos renglones (2,4) más la fila de indicadores de espera (0,9). Con un dúo y coro a 1920 × 1080 queda en torno al 70–77 % de `S`. **Limitación aceptada en 0.2.3**: si con `S_coro` al mínimo una línea de coro sigue sin caber (4 cantantes, coro y una línea de coro de más de dos renglones), esa línea no se dibuja, como cualquier línea que no cabe (regla «nunca cortada» de 0.2.2 · F1); el corte en un renglón con «…» queda para más adelante. Se anota en la guía manual y en las notas de la versión. |
 | Zonas | Coro arriba (la mitad del alto de una de cantante), si hay coros; después una por cantante (alto igual), en orden de ranura. Con «Todas en un bloque» (`estilo.pantalla.zonas = "una"`), una sola zona: el bloque de 0.2.2. |
 | Contenido | Zona de cantante: línea en curso o próxima a `S_zona` (≤ `S`, ≥ 0,75 × `S`) y la siguiente de esa parte al 70 % si cabe entera (2 líneas). Zona de Coro: 1 línea. Centradas en la zona como bloque. |
-| Opacidad | Zona que suena: 100 %. Las demás: 55 % (con el suelo de contraste de 0.2.2 · Feature 1). La siguiente de cada zona, además, con su 70 % de tamaño. |
+| Opacidad | Línea que suena: 100 %. Anunciada (entra en 2 s): 65 %. Las demás, incluida la siguiente de la zona que suena: 35 %. Siempre con el suelo de contraste de 0.2.2 · Feature 1. (Hasta 0.2.3-alpha.2: zona que suena 100 %, las demás 55 %.) |
 | Cambio de opacidad | En `D` del tema, lineal; instantáneo con movimiento reducido. |
 
 **Insignia de cantante** (pantalla)
 
 | Elemento | Valor |
 |---|---|
-| Forma | Píldora de alto 0,6 em de la línea, ancho mínimo = alto, radio completo, relleno horizontal 0,2 em; **sin relleno de color**: borde de `máx(2 px, 0,06 em)` en el color de la parte. |
-| Texto | Inicial(es) en la fuente de la canción, a 0,4 em, en `letra.color`, con la sombra de §10. Todos con 3 o 4 cantantes: icono `users` de 0,4 em en `letra.color`. |
+| Forma | Píldora de alto 0,6 em de la línea, ancho mínimo = alto, radio completo, relleno horizontal 0,2 em; en espera, **sin relleno**: borde de `máx(2 px, 0,06 em)` en el color de la parte. Anunciada o sonando (0.2.3.1): **rellena** de ese color. |
+| Texto | Inicial(es) en la fuente de la canción, a 0,4 em, en `letra.color`, con la sombra de §10; rellena, en blanco o negro (el de mayor contraste con el relleno) y sin sombra. Todos con 3 o 4 cantantes: icono `users` de 0,4 em en `letra.color`. |
 | Posición | Centrada en vertical con el primer renglón, a 0,3 em a la izquierda de su caja. Fuera del flujo: no desplaza el texto. |
 | Ancho de línea | 80 % (variable `--k-ancho-linea`, que vale 88 % sin varios cantantes). |
-| Estados | Opacidad, tamaño y paso a gris de su línea. |
+| Estados | Tamaño, fundidos y paso a gris de su línea. Opacidad de su línea en espera; 100 % anunciada o sonando. |
 
 **Interfaz del editor**
 
@@ -511,7 +511,7 @@ Valores calculados a mano con la fórmula WCAG (orientativos); el test de C1-E19
 | **Etiqueta de carril** | Columna de 96 px en `fondo-1` (antes 72; revisión 2026-11-23), borde derecho 1 px `borde`: chip + nombre `t-pequeno` `texto-2` cortado con «…». «Todos», «Coro» y «Cantante» (nombre predeterminado, el número va en el chip) caben enteros. |
 | **Carril** | Alto 32 px (mínimo 24); separador de 1 px `borde` entre carriles; la onda de la voz en `texto-3` de fondo detrás de todos los carriles. Carril de destino durante un arrastre: borde 2 px `acento-texto`. Carril prohibido (solo en la sección condicionada): borde **discontinuo** 2 px `error` y el motivo centrado en `t-pequeno`; no depende solo del color para distinguirse del de destino. |
 | **Carril vacío** | Texto `t-pequeno` `texto-3` centrado en la parte visible, con un fondo del color del carril y 8 px de relleno lateral para que la línea base de la onda no lo atraviese. |
-| **Franja de destino** («+ Nuevo cantante», «Todos») | 24 px, borde discontinuo 1 px `borde-control`, texto `t-pequeno` `texto-2`. Con el puntero encima: borde 2 px `acento-texto`, como un carril de destino. |
+| **Franja de destino** («Todos» o «Coro» sin líneas) | 24 px, borde discontinuo 1 px `borde-control`, texto `t-pequeno` `texto-2`. Con el puntero encima: borde 2 px `acento-texto`, como un carril de destino. |
 | **Región con «Juntar carriles»** | Franja superior de 3 px en el color de la parte e inicial `t-pequeno` al principio de la región. |
 | **Selector de color de parte** | El selector de color de siempre, precedido del chip. |
 | **Deslizador «Voz en los coros»** | Deslizador de §6, ancho del panel menos el valor (56 px, `t-tiempo`) y el botón. |

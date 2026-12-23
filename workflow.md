@@ -1,10 +1,16 @@
 # Flujo de Git
 
-`develop` integra las fases de la versión en curso. `main` es la rama de publicación protegida y recibe cambios por PR.
+`develop` reúne y prueba las versiones. `main` es la rama de publicación: solo recibe un PR de `develop` cuando el usuario decide publicar.
 
-1. Abre cada fase desde `develop` en una rama `fase/0.2.0-N-<nombre>`.
-2. Al cerrar la fase, incluye su informe y abre un PR hacia `develop`. La revisión comprueba los criterios de aceptación y las verificaciones de la fase.
-3. Al cerrar la versión, abre un PR de `develop` hacia `main`. Tras fusionarlo, etiqueta el commit de publicación con su versión (`v0.2.0-alpha.N`) según [Versiones y publicación](#versiones-y-publicación).
+Cada commit, push, PR, fusión y etiqueta se pregunta antes al usuario, en los dos repositorios. Los pasos de este documento dicen cómo y en qué orden se hacen, no dan permiso para hacerlos.
+
+1. **Trabajar.** Una rama `version-X.Y.Z` por versión, creada desde `develop`, y otra con el mismo nombre en `docs/`. No hay ramas por fase ni por feature.
+2. **Integrar.** Con el CI en verde y la guía manual hecha, fusiona la rama de `docs/` en su `main`, actualiza el puntero en la rama de la versión y fusiona el PR de la versión en `develop`. El PR puede estar abierto antes como borrador para que el CI pruebe la rama.
+3. **Acumular.** `develop` puede reunir varias versiones sin pasar por `main`.
+4. **Ensayar.** Antes del PR a `main`, prepara el número y las notas, genera los instaladores desde `develop` y el usuario los prueba.
+5. **Publicar.** PR de `develop` a `main`, fusión y etiqueta sobre el commit de `main`.
+
+Los pasos 4 y 5 se detallan en [Publicar una versión](#publicar-una-versión).
 
 ## Dos repositorios
 
@@ -17,7 +23,7 @@ La app y su documentación viven separadas desde el 2026-11-22:
 
 Un cambio que toca documentación son dos commits:
 
-1. En `docs/` (este repositorio): confirma y sube a `main`, o a la rama `version-X.Y.Z` si define una versión que aún no se implementa.
+1. En `docs/` (este repositorio): confirma y sube a la rama `version-X.Y.Z` de la versión en curso. Se fusiona en `main` al integrar la versión.
    ```sh
    cd docs
    git add -A && git commit -m "…" && git push
@@ -37,7 +43,7 @@ Cada versión publicada tiene su *Release* en GitHub, creada por el workflow `em
 **Número de versión** (provisional mientras [0036](preguntas/0036-numero-de-version-y-politica-de-versiones.md) siga abierta): uno solo para app y worker, en SemVer. Las versiones preliminares llevan sufijo numerado: `0.2.0-alpha.1`, `0.2.0-alpha.2`, `0.2.0-beta.1`, `0.2.0-rc.1`. Con sufijo, la *Release* es *pre-release* y no pasa a "Latest". Un número publicado no se reutiliza: un error se corrige con el siguiente.
 
 ### Publicar una versión
-1. En la rama de trabajo, sube el número y revisa el cambio:
+1. En la rama de la versión, antes de integrarla en `develop`, sube el número y revisa el cambio. Si `develop` reúne varias versiones, hazlo en la última:
    ```sh
    cd app
    npm run version:subir -- 0.2.0-alpha.1
@@ -45,8 +51,8 @@ Cada versión publicada tiene su *Release* en GitHub, creada por el workflow `em
    ```
    Cambia `app/package.json`, `app/package-lock.json`, `worker/pyproject.toml`, `worker/shinobi_worker/__init__.py` y `worker/uv.lock` (en el worker con la forma PEP 440: `0.2.0a1`).
 2. Escribe las novedades en `lanzamientos/notas/<X.Y.Z>/<versión>.md` (plantilla de la [spec 09 §3](ux/09-descarga-e-instalacion.md#3-notas-de-cada-release), con "Sin probar en esta versión"). Son **obligatorias**: con una etiqueta, el workflow falla si no existen o si conservan una línea `> Borrador`. «Qué cambió», «Todos los cambios» y «Compilación» los añade el workflow debajo.
-3. Opcional, recomendado: ensaya sin publicar con `gh workflow run empaquetado.yml --ref <rama>`. El resumen de la ejecución muestra los instaladores, `SHA256SUMS.txt` y las notas tal como saldrán; el artefacto `publicacion-<versión>` los contiene.
-4. Fusiona en `main` por PR. La etiqueta tiene que apuntar a un commit contenido en `main`; si no, el workflow falla sin construir.
+3. Con todo en `develop`, ensaya con `gh workflow run empaquetado.yml --ref develop`: genera los instaladores sin crear la *Release* de la versión. El resumen de la ejecución muestra los instaladores, `SHA256SUMS.txt` y las notas tal como saldrán; el artefacto `publicacion-<versión>` los contiene. Con el [canal de desarrollo](#canal-de-compilaciones-de-desarrollo) configurado, además los publica allí. El usuario prueba los instaladores; si algo falla, se corrige en una rama, se integra en `develop` y se repite el ensayo.
+4. Con el ensayo aprobado por el usuario, abre el PR de `develop` a `main` y fusiónalo. La etiqueta tiene que apuntar a un commit contenido en `main`; si no, el workflow falla sin construir.
 5. Crea y sube la etiqueta anotada sobre ese commit:
    ```sh
    git switch main && git pull

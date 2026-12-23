@@ -1929,3 +1929,56 @@ Origen: [plan 5](../versiones/0.2.3/plan-5.md) y [0165](../preguntas/0165-decisi
 
 - C1-B1. Exportar a `.lrc` una canción con dos líneas de coro, una guardada como «de puntillas» y otra como «(uh, uh)», escribe «(de puntillas)» y «(uh, uh)» (sin paréntesis dobles); ninguna línea lleva nombre de cantante.
 - C1-B2. Exportar e importar un paquete de una canción con reparto conserva cantantes, nombres, partes y nivel de coros.
+
+## Buscador fijo, resultados por letra y nueva cabecera (propuesta 045)
+
+**Sustituye**: la posición y el texto de «Buscar» (`bib.buscar`), el control segmentado «Agrupar por», la fila «Pendientes de ti», la posición de «Cola» y «Abrir en otra pantalla…», la línea de tema y la insignia «Lista» de la tarjeta, y la proporción 16:9 de la portada. Todo lo demás de las secciones anteriores sigue vigente.
+
+```text
+Shinobi Karaoke  [🔍 Buscar título, artista, álbum o letra   Ctrl+F]  Cola 3  Otra pantalla…  ⚙  [+ Añadir canción]
+[Todas 20|Listas 6|Borradores 12]  [Pendientes de ti: 9 ▾]            [Agrupar: Artista ▾]  [☑ Seleccionar]
+┌ tarjetas ┐
+En la letra · 2 canciones
+[▣] Título · Artista   «…el verso con lo buscado resaltado…»                                       Reproducir
+```
+
+### Componentes e interacciones
+
+| Elemento | Comportamiento |
+|---|---|
+| **Barra de la app** | En la Biblioteca lleva el buscador en el centro, y «Cola» y «Otra pantalla…» a la derecha. Por debajo de 1280 px esos dos quedan como iconos (la Cola conserva su número), con el mismo nombre accesible. En otras vistas la barra no cambia. |
+| **Buscar** | Ctrl/Cmd + F y Esc como hoy. Vacío muestra el atajo; con texto, `bib.buscar.recuento` y ×. La rejilla se filtra solo por título, artista y álbum. |
+| **Segunda fila** | Fija bajo la barra: filtro, «Pendientes de ti», «Agrupar» y «Seleccionar». En modo selección la sustituye la barra de selección. |
+| **Pendientes de ti ▾** | Menú con las casillas que tengan 1 o más canciones (`menuitemradio`). Elegir una filtra como antes; elegir la activa la quita. Con una activa, el botón dice su texto. Sin pendientes no existe. |
+| **Agrupar ▾** | Menú con las cuatro agrupaciones (`menuitemradio`); el botón dice la actual. |
+| **En la letra** | Sección bajo la rejilla, con 3 letras o más. Busca lo escrito, seguido y desde el principio de una palabra, dentro de un verso; ignora mayúsculas, tildes y puntuación. Respeta el filtro y los pendientes. No repite canciones de la rejilla ni incluye dañadas. Muestra 30 y «Mostrar las {n}». No aparece en modo selección. |
+| **Fila de letra** | Un botón: hace lo mismo que la portada de la tarjeta (reproducir o añadir a la cola, revisar, continuar; con candado si la sesión lo bloquea). |
+
+### Tarjeta
+
+- Portada 21:9. Fila 1: título y ⋯. Fila 2: artista · duración, y la insignia salvo «Lista». Después, las líneas de aviso, cola, paso y revisión de siempre.
+- El tema se lee en «Aplicar tema…» del ⋯, como segunda línea. «Tema no disponible» sí se ve en la tarjeta. El nombre accesible sigue diciendo «Lista» y el tema.
+- Un botón con texto (la acción principal); «Editar» y «Probar» quedan como iconos con nombre y `title`.
+
+### Microcopy
+
+| Clave | Texto |
+|---|---|
+| `bib.buscar` | Buscar título, artista, álbum o letra |
+| `bib.buscar.recuento` | {v} de {n} · aria: {v} de {n} canciones |
+| `bib.buscar.vaciar` | Vaciar el buscador |
+| `bib.pantalla.corta` | Otra pantalla… |
+| `bib.pendientes.boton` | Pendientes de ti: {n} |
+| `bib.agrupar.boton` | Agrupar: {agrupación} · «Sin agrupar» sin prefijo |
+| `bib.letra.titulo` | En la letra · {n} canciones · 1 canción |
+| `bib.letra.solo` | Ningún título, artista o álbum coincide con «{texto}». |
+| `bib.letra.todas` | Mostrar las {n} |
+| `bib.letra.anuncio` | {recuento} · {n} más en la letra |
+
+### Criterios de aceptación
+
+- BUS-1. Al bajar por la biblioteca, el buscador y la segunda fila siguen visibles y no tapan la tarjeta enfocada.
+- BUS-2. Un verso encuentra su canción en «En la letra», nunca en la rejilla, y su fila la abre.
+- BUS-3. Si se escribe otra cosa antes de que llegue la respuesta, la respuesta vieja se descarta.
+- BUS-4. A 1280 × 720 se ven dos filas de tarjetas Lista enteras; a 1024 × 576 no hay desplazamiento horizontal.
+- BUS-5. Con 1.000 canciones, cada tecla se ve en el campo en menos de 100 ms.
