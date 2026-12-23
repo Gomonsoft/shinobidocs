@@ -22,7 +22,7 @@ Guías en `docs/Test-manuales/`. Ejecutado hasta hoy: solo el caso 1 de la featu
 
 Además:
 - Confirmar en el equipo Windows que el editor ya no queda en negro; si ocurre, la pila está ahora en `app.log` (pregunta 0401).
-- Medir con las canciones revisadas a mano de Windows: `calibrar:encaje --variantes` (ventana de 800 ms y elección sin comprobar) y `docs/spikes/0030-fin-tras-ultima-voz/` (propuesta 043).
+- Medir con las canciones revisadas a mano de Windows: `calibrar:encaje --variantes` (ventana de 800 ms y elección sin comprobar).
 - Capturas F5-L13 y F5-B18 de la tarea 0395; revisión de diseño del reproductor de la feature 3 de 0.2.3.
 
 ## 2. Cambios y arreglos
@@ -32,9 +32,9 @@ El usuario aprobó el 2026-12-23 hacer las cuatro propuestas en esta versión. F
 | Propuesta | Recomendación |
 |---|---|
 | 040 · Anticipar quién canta después | **Hecha** ([0403](../../tareas/0403-anticipar-quien-canta-despues.md)): cantando 100 %, entra en 2 s 65 % con la insignia rellena, en espera 35 % |
-| 041 · Cantantes solo desde Funciones | Hacerla: quitar la franja «cantante nuevo» (la causa de I-1 ya se encontró) |
-| 042 · Carril del Coro opcional | Hacerla sin casilla: el carril aparece cuando hay líneas de coro |
-| 043 · Fin tras la voz que sigue a una pausa | Hacerla con la regla E2, tras medirla en las canciones de Windows |
+| 041 · Cantantes solo desde Funciones | **Hecha** ([0404](../../tareas/0404-cantantes-solo-desde-funciones.md)): ni el arrastre ni el menú crean cantantes |
+| 042 · Carril del Coro opcional | **Hecha** ([0405](../../tareas/0405-carril-del-coro-solo-con-lineas.md)): aparece solo con líneas de coro |
+| 043 · Fin tras la voz que sigue a una pausa | **Hecha** ([0406](../../tareas/0406-fin-tras-la-ultima-voz.md)) con la regla E2, medida en las canciones de Windows. Falta escucharla en canciones reales |
 
 Arreglos conocidos:
 - Pruebas intermitentes del CI (ninguna reproduce en local): Vitest `LetraElegida.test.tsx`, `DialogoImportarPaquete.test.tsx`, `Editor.exportar.test.tsx` (EX7), `main/copias/copias.test.ts` y `main/runtime/falso/falso.test.ts` (Windows, 5 s); E2E `importar-lote.spec.ts:113`, `importar-youtube.spec.ts:385`, `exportacion-captura.spec.ts:89` a 640 × 480 (Windows), `editor.spec.ts:456`. El CI no guarda capturas ni trazas de los fallos: añadirlas como artefacto.

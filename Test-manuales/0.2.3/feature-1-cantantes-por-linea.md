@@ -28,7 +28,7 @@ Criterios: C1-E2, C1-E3, C1-E5, C1-E7, C1-E8, C1-E13.
 | 1.4 | Anota el tiempo que has tardado en repartir toda la canción. | Referencia de la spec: debería ser cómodo (unos pocos minutos para una canción de 4 min). Anota la cifra y si algún paso te confundió. | ☐ |
 | 1.5 | Repite en otra canción **solo con el teclado**: C para abrir «¿Quién canta?», Alt + 1/2 para asignar, Alt + ↑/↓ para pasar a la parte vecina, Mayús + ↑/↓ para seleccionar un rango. | Todo se puede hacer sin ratón; el lector de pantalla (VoiceOver) anuncia «Línea para Luis.» o similar en cada asignación. | ☐ |
 | 1.6 | Pulsa Ctrl/Cmd + Z tantas veces como asignaciones hiciste. | Vuelven las partes exactas de antes, de una en una. La letra, los tiempos y el estado de la canción no han cambiado. | ☐ |
-| 1.7 | Pulsa Alt + 3 con dos cantantes. | No cambia nada y se anuncia que esta canción no tiene cantante 3. | ☐ |
+| 1.7 | Pulsa Alt + 3 con dos cantantes. | No cambia nada y se anuncia que esta canción no tiene cantante 3 y dónde añadirlo. | ☐ |
 | 1.8 | En macOS prueba Opción + 1/2 con teclado español y con teclado estadounidense. En Windows, prueba que AltGr + 1 **no** asigna. | Funcionan las dos distribuciones en macOS; AltGr no actúa. | ☐ |
 
 ### 2. Arrastre real entre carriles
@@ -40,7 +40,7 @@ Criterios: C1-E14, C1-E15.
 | 2.1 | Con tres carriles, arrastra el **cuerpo** de una región más de 8 px hacia el carril de otro cantante, con un movimiento algo torcido (también horizontal). | La región se asigna al carril de destino. Ningún tiempo cambia, aunque el gesto tuviera componente horizontal. El carril de destino se resalta y se ve la región arrastrada. | ☐ |
 | 2.2 | Arrastra menos de 8 px. | Se comporta como un clic (selecciona la región). | ☐ |
 | 2.3 | Empieza un arrastre y pulsa Esc. | Se cancela sin dejar paso de deshacer. | ☐ |
-| 2.4 | Arrastra una región a «Suelta aquí para un cantante nuevo». | Se crea un cantante y se le asigna la línea en un solo paso. Con 4 cantantes la franja no aparece. | ☐ |
+| 2.4 | En un dúo sin coros, arrastra una región: primero por debajo del último carril y después a la franja «Coro». | Por debajo no cambia nada ni se crea un cantante. Al soltar en «Coro» aparece su carril; al quitarle la última línea, desaparece. | ☐ |
 | 2.5 | Con 6 carriles (4 cantantes, Todos y Coro) a 1280 × 720, arrastra una línea hasta el carril del Coro, que es el último. | El carril del Coro es alcanzable durante el arrastre (no queda debajo de la vista general). | ☐ |
 | 2.6 | Arrastra los **tiradores** de inicio y de fin de una región (no el cuerpo). | Cambian los tiempos como siempre; el cuerpo no cambia de carril. | ☐ |
 | 2.7 | Reduce la ventana a 1024 × 576 con 4 o más carriles. | Los carriles se juntan solos (el botón queda inactivo con su explicación). Al agrandar la ventana vuelven. «Juntar carriles» no cambia. | ☐ |

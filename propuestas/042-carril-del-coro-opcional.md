@@ -1,6 +1,6 @@
 # 042 — Carril del Coro opcional en la línea de tiempo
 
-- Estado: Idea
+- Estado: Hecha (0.2.3.1)
 - Origen: prueba manual del usuario en Windows con un dúo real sin coros (2026-11-23), guía [Feature 1 · Cantantes por línea](../Test-manuales/0.2.3/feature-1-cantantes-por-linea.md); nota [incidencias-2026-11-23-windows](../Test-manuales/0.2.3/incidencias-2026-11-23-windows.md), M-3
 - Fecha: 2026-11-23
 - Relacionadas: spec [06 · Feature 1](../ux/06-editor.md#023--feature-1--cantantes-por-línea), ADR [0029](../adr/0029-reparto-de-la-letra-entre-cantantes-y-coro.md), propuesta [041](041-anadir-cantantes-solo-desde-funciones.md)
@@ -72,3 +72,7 @@ Una casilla para activar o desactivar el carril del Coro de la canción, en Func
 ## Decisión
 
 (la rellena el usuario o la sesión principal con su respuesta)
+
+## Decisión
+
+Aceptada por el usuario con las opciones recomendadas (2026-12-23). Sin casilla: el carril aparece con la primera línea de coro y, al arrastrar, hay una franja «Coro». Tarea [0405](../tareas/0405-carril-del-coro-solo-con-lineas.md).

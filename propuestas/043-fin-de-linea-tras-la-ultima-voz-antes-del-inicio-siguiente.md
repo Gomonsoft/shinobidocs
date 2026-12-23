@@ -1,6 +1,6 @@
 # 043 — «Ajustar los silencios»: que el fin no corte la voz que sigue a un silencio dentro de la misma línea
 
-- Estado: Idea
+- Estado: Hecha (0.2.3.1)
 - Origen: prueba manual del usuario en Windows con canciones reales (2026-11-23); nota [incidencias-2026-11-23-windows](../Test-manuales/0.2.3/incidencias-2026-11-23-windows.md), M-4
 - Fecha: 2026-11-23
 - Relacionadas: ADR [0018](../adr/0018-estilo-ampliado-espera-letra-lista-y-ajuste-de-silencios.md) §6.1 y §6.4, ADR 0025 §2 (variante prudente de la preparación), guía [fase 5 · calibración de silencios](../Test-manuales/0.2.0/fase-5-calibracion-de-silencios.md), tarea 0210
@@ -146,3 +146,20 @@ Toma como referencia los fines fijados a mano (sin `origen_fin`) y las palabras 
 ## Decisión
 
 (la rellena el usuario o la sesión principal con su respuesta)
+
+## Decisión
+
+Aceptada por el usuario con las opciones recomendadas (2026-12-23). Regla E2, con la marca «tras una pausa». Tarea [0406](../tareas/0406-fin-tras-la-ultima-voz.md).
+
+Medido el 2026-12-23 en las canciones de Windows (copia temporal; solo cifras):
+
+| Referencia | Regla | Error medio | Cortes > 150 ms | Cortes > 1 s |
+|---|---|---|---|---|
+| 2 canciones con fines corregidos a mano (25 líneas) | Anterior | 774 ms | 4 | 4 |
+| | E2 | 226 ms | 0 | 0 |
+| 15 canciones, todos los fines disponibles (427 líneas) | Anterior | 474 ms | 18 | 15 |
+| | E2 | 514 ms | 9 | 5 |
+| 4 canciones con palabras hechas a mano (39 líneas) | Anterior | 264 ms | 1 | 1 |
+| | E2 | 340 ms | 0 | 0 |
+
+Corta menos, a cambio de dejar sin ajustar 43 de 191 líneas (la voz llega a la línea siguiente): conservan su fin automático y el error medio general sube. De 23 huecos con espera se pierden 7. La referencia de las 15 canciones mezcla fines importados y ajustados por la app.

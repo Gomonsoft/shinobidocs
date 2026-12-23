@@ -511,7 +511,7 @@ Valores calculados a mano con la fórmula WCAG (orientativos); el test de C1-E19
 | **Etiqueta de carril** | Columna de 96 px en `fondo-1` (antes 72; revisión 2026-11-23), borde derecho 1 px `borde`: chip + nombre `t-pequeno` `texto-2` cortado con «…». «Todos», «Coro» y «Cantante» (nombre predeterminado, el número va en el chip) caben enteros. |
 | **Carril** | Alto 32 px (mínimo 24); separador de 1 px `borde` entre carriles; la onda de la voz en `texto-3` de fondo detrás de todos los carriles. Carril de destino durante un arrastre: borde 2 px `acento-texto`. Carril prohibido (solo en la sección condicionada): borde **discontinuo** 2 px `error` y el motivo centrado en `t-pequeno`; no depende solo del color para distinguirse del de destino. |
 | **Carril vacío** | Texto `t-pequeno` `texto-3` centrado en la parte visible, con un fondo del color del carril y 8 px de relleno lateral para que la línea base de la onda no lo atraviese. |
-| **Franja de destino** («+ Nuevo cantante», «Todos») | 24 px, borde discontinuo 1 px `borde-control`, texto `t-pequeno` `texto-2`. Con el puntero encima: borde 2 px `acento-texto`, como un carril de destino. |
+| **Franja de destino** («Todos» o «Coro» sin líneas) | 24 px, borde discontinuo 1 px `borde-control`, texto `t-pequeno` `texto-2`. Con el puntero encima: borde 2 px `acento-texto`, como un carril de destino. |
 | **Región con «Juntar carriles»** | Franja superior de 3 px en el color de la parte e inicial `t-pequeno` al principio de la región. |
 | **Selector de color de parte** | El selector de color de siempre, precedido del chip. |
 | **Deslizador «Voz en los coros»** | Deslizador de §6, ancho del panel menos el valor (56 px, `t-tiempo`) y el botón. |
