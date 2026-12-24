@@ -71,7 +71,7 @@ Riesgo que se asume y cómo se cubre: un enlace olvidado llevaría a una alfa vi
 ```markdown
 ## Descargar
 
-**Última versión: {VERSION}, versión preliminar.** Es una versión de prueba: ya se puede instalar, pero puede tener errores y algunas cosas cambiarán antes de la primera versión estable. [Novedades de {VERSION}](https://github.com/Gomonsoft/shinobi-karaoke/releases/tag/v{VERSION})
+**Última versión: {VERSION}, versión preliminar.** Es una versión de prueba: ya se puede instalar, pero puede tener errores y algunas cosas cambiarán antes de la primera versión estable. [Novedades de {VERSION}](https://github.com/shinobi-karaoke/shinobi-karaoke/releases/tag/v{VERSION})
 
 **Requisitos:** Windows 10/11 de 64 bits, Mac con chip Apple y macOS 14 o posterior, o Linux de 64 bits · 8 GB de RAM · entre 4 y 10 GB libres según tu equipo (más unos 100 MB por canción) · conexión a internet la primera vez
 
@@ -79,13 +79,13 @@ Los Mac con procesador Intel no son compatibles por ahora. Tampoco los equipos c
 
 ### Windows
 
-[![Descargar para Windows](lanzamientos/descarga/descargar-windows.svg)](https://github.com/Gomonsoft/shinobi-karaoke/releases/download/v{VERSION}/Shinobi-Karaoke-Windows-x64.exe)
+[![Descargar para Windows](lanzamientos/descarga/descargar-windows.svg)](https://github.com/shinobi-karaoke/shinobi-karaoke/releases/download/v{VERSION}/Shinobi-Karaoke-Windows-x64.exe)
 
 Para Windows 10 u 11 de 64 bits.
 
 ### Mac
 
-[![Descargar para Mac con chip Apple](lanzamientos/descarga/descargar-mac.svg)](https://github.com/Gomonsoft/shinobi-karaoke/releases/download/v{VERSION}/Shinobi-Karaoke-Mac-chip-Apple.dmg)
+[![Descargar para Mac con chip Apple](lanzamientos/descarga/descargar-mac.svg)](https://github.com/shinobi-karaoke/shinobi-karaoke/releases/download/v{VERSION}/Shinobi-Karaoke-Mac-chip-Apple.dmg)
 
 Para Mac con chip Apple (M1 o posterior) y macOS 14 Sonoma o posterior. Los Mac con procesador Intel no son compatibles por ahora.
 
@@ -95,22 +95,22 @@ Para Mac con chip Apple (M1 o posterior) y macOS 14 Sonoma o posterior. Los Mac 
 
 Para Linux de 64 bits (x64). Elige uno de los dos:
 
-[![Descargar .deb para Ubuntu, Debian y Linux Mint](lanzamientos/descarga/descargar-deb.svg)](https://github.com/Gomonsoft/shinobi-karaoke/releases/download/v{VERSION}/shinobi-karaoke-linux-x64.deb)
+[![Descargar .deb para Ubuntu, Debian y Linux Mint](lanzamientos/descarga/descargar-deb.svg)](https://github.com/shinobi-karaoke/shinobi-karaoke/releases/download/v{VERSION}/shinobi-karaoke-linux-x64.deb)
 
-[![Descargar AppImage para otras distribuciones de Linux](lanzamientos/descarga/descargar-appimage.svg)](https://github.com/Gomonsoft/shinobi-karaoke/releases/download/v{VERSION}/Shinobi-Karaoke-Linux-x64.AppImage)
+[![Descargar AppImage para otras distribuciones de Linux](lanzamientos/descarga/descargar-appimage.svg)](https://github.com/shinobi-karaoke/shinobi-karaoke/releases/download/v{VERSION}/Shinobi-Karaoke-Linux-x64.AppImage)
 
 El `.deb` se instala como cualquier otro programa y te pedirá tu contraseña. El AppImage no se instala: es un solo archivo que se abre directamente. ⟦R0045⟧
 
 ### Cómo instalarla
 
 1. Pulsa el botón de tu sistema.
-2. Si tu navegador avisa de que el archivo es **poco común** o **sospechoso**, elige conservarlo: pasa porque la app es nueva y no está firmada. Si dice que es **peligroso** o que tiene un **virus**, no lo abras y [cuéntanoslo](https://github.com/Gomonsoft/shinobi-karaoke/issues). ⟦P4⟧ ⟦P18⟧
+2. Si tu navegador avisa de que el archivo es **poco común** o **sospechoso**, elige conservarlo: pasa porque la app es nueva y no está firmada. Si dice que es **peligroso** o que tiene un **virus**, no lo abras y [cuéntanoslo](https://github.com/shinobi-karaoke/shinobi-karaoke/issues). ⟦P4⟧ ⟦P18⟧
 3. Abre el archivo descargado. En Windows y Mac, la primera vez tu sistema te avisará: sigue los pasos de la guía para [Windows](INSTALAR.md#windows), [Mac](INSTALAR.md#mac-con-chip-apple) o [Linux](INSTALAR.md#linux).
 4. Al abrir Shinobi Karaoke por primera vez, pulsa **Preparar Shinobi Karaoke**. Descarga el motor de audio una sola vez (entre 1 y 6 GB, según tu equipo).
 
 Si ya tienes canciones, haz una copia antes de instalar otra versión: en la app, entra en **Ajustes → Abrir carpeta de datos** y copia la carpeta **biblioteca** a otro sitio.
 
-> **Descarga Shinobi Karaoke solo desde aquí o desde su [página de versiones](https://github.com/Gomonsoft/shinobi-karaoke/releases).** Es gratis: si te lo cobran o te lo envían por otro camino, no lo abras.
+> **Descarga Shinobi Karaoke solo desde aquí o desde su [página de versiones](https://github.com/shinobi-karaoke/shinobi-karaoke/releases).** Es gratis: si te lo cobran o te lo envían por otro camino, no lo abras.
 ```
 
 - Orden fijo Windows, Mac, Linux. La línea y el botón del AppImage respetan 0045 (si deja de publicarse, se quitan).
@@ -157,9 +157,9 @@ El `.deb` se instala como cualquier otro programa y te pedirá tu contraseña. E
 
 (Los cuatro pasos de §1.1b, idénticos.)
 
-> **Descarga Shinobi Karaoke solo desde aquí o desde su [página de versiones](https://github.com/Gomonsoft/shinobi-karaoke/releases).** Es gratis: si te lo cobran o te lo envían por otro camino, no lo abras.
+> **Descarga Shinobi Karaoke solo desde aquí o desde su [página de versiones](https://github.com/shinobi-karaoke/shinobi-karaoke/releases).** Es gratis: si te lo cobran o te lo envían por otro camino, no lo abras.
 
-[Novedades de la última versión](https://github.com/Gomonsoft/shinobi-karaoke/releases/latest) · [Ver todas las versiones](https://github.com/Gomonsoft/shinobi-karaoke/releases)
+[Novedades de la última versión](https://github.com/shinobi-karaoke/shinobi-karaoke/releases/latest) · [Ver todas las versiones](https://github.com/shinobi-karaoke/shinobi-karaoke/releases)
 ```
 
 En E1 la frase de copia de seguridad de §1.1b se mantiene entre los pasos y el aviso: también una versión estable puede cambiar el formato de los datos.
@@ -193,7 +193,7 @@ Quien solo quiere la app no debe encontrarse con las compilaciones de desarrollo
 ```markdown
 ### Compilaciones de desarrollo
 
-Cada noche en que hay cambios en la rama `develop` se publica una compilación de prueba en [shinobi-karaoke-builds](https://github.com/Gomonsoft/shinobi-karaoke-builds/releases). **No son versiones publicadas**: sirven para probar arreglos antes de que salgan y pueden fallar. Si solo quieres usar Shinobi Karaoke, descárgalo desde [Descargar](#descargar).
+Cada noche en que hay cambios en la rama `develop` se publica una compilación de prueba en [shinobi-karaoke-builds](https://github.com/shinobi-karaoke/shinobi-karaoke-builds/releases). **No son versiones publicadas**: sirven para probar arreglos antes de que salgan y pueden fallar. Si solo quieres usar Shinobi Karaoke, descárgalo desde [Descargar](#descargar).
 ```
 
 ## §2. Guía `INSTALAR.md`
@@ -205,7 +205,7 @@ Cada noche en que hay cambios en la rama `develop` se publica una compilación d
 > **Todavía no hay ninguna versión publicada**, así que aún no hay nada que descargar. Esta guía explica cómo será la instalación.
 
 <!-- E½: sustituye al aviso E0 con la primera versión preliminar pública; se quita con la primera versión estable -->
-> **Por ahora solo hay versiones preliminares.** Las encontrarás en la [página de versiones](https://github.com/Gomonsoft/shinobi-karaoke/releases), con la etiqueta **Pre-release**. Son versiones de prueba y pueden tener errores. Si ya tienes canciones, haz una copia antes de instalar otra versión: en la app, entra en **Ajustes → Abrir carpeta de datos** y copia la carpeta **biblioteca** a otro sitio. ⟦P17⟧
+> **Por ahora solo hay versiones preliminares.** Las encontrarás en la [página de versiones](https://github.com/shinobi-karaoke/shinobi-karaoke/releases), con la etiqueta **Pre-release**. Son versiones de prueba y pueden tener errores. Si ya tienes canciones, haz una copia antes de instalar otra versión: en la app, entra en **Ajustes → Abrir carpeta de datos** y copia la carpeta **biblioteca** a otro sitio. ⟦P17⟧
 
 <!-- PROVISIONAL: se quita cuando no quede ningún marcador por resolver -->
 > **Guía provisional.** Todavía no la hemos comprobado con los instaladores definitivos: algún paso o el nombre de algún botón puede ser distinto en tu equipo.
@@ -228,9 +228,9 @@ Los Mac con procesador Intel no son compatibles por ahora. Tampoco los equipos c
 
 Shinobi Karaoke es gratuito y de código abierto. Windows y macOS reconocen a los desarrolladores mediante una firma digital que normalmente se paga, y todavía no la tenemos. Por eso tu sistema te mostrará un aviso la primera vez. Es normal. Te explicamos cómo continuar.
 
-El aviso significa que tu sistema **no puede comprobar quién ha creado el programa**; no significa que haya encontrado un virus. Aun así, continúa solo si lo has descargado desde la [página oficial del proyecto](https://github.com/Gomonsoft/shinobi-karaoke/releases). Si lo has recibido por otro camino, no lo abras.
+El aviso significa que tu sistema **no puede comprobar quién ha creado el programa**; no significa que haya encontrado un virus. Aun así, continúa solo si lo has descargado desde la [página oficial del proyecto](https://github.com/shinobi-karaoke/shinobi-karaoke/releases). Si lo has recibido por otro camino, no lo abras.
 
-Si tu sistema dice que ha **detectado software malicioso**, o mueve la app a la papelera él mismo, no sigas adelante y [cuéntanoslo](https://github.com/Gomonsoft/shinobi-karaoke/issues).
+Si tu sistema dice que ha **detectado software malicioso**, o mueve la app a la papelera él mismo, no sigas adelante y [cuéntanoslo](https://github.com/shinobi-karaoke/shinobi-karaoke/issues).
 
 Linux no pide esta firma. Si en el futuro firmamos los instaladores de algún sistema, quitaremos de aquí sus pasos.
 
@@ -238,8 +238,8 @@ Linux no pide esta firma. Si en el futuro firmamos los instaladores de algún si
 
 Antes incluso de abrir el archivo, el navegador puede detener la descarga porque pocas personas han descargado todavía este instalador y no está firmado. **Mira qué palabra usa:**
 
-- **«Poco común», «no se descarga con frecuencia» o «sospechoso»:** el navegador no conoce el archivo, nada más. Si lo has descargado desde la [página oficial del proyecto](https://github.com/Gomonsoft/shinobi-karaoke/releases), puedes conservarlo.
-- **«Peligroso», «virus» o «malware»:** el navegador ha encontrado algo malo en el archivo. **No lo conserves** y [cuéntanoslo](https://github.com/Gomonsoft/shinobi-karaoke/issues).
+- **«Poco común», «no se descarga con frecuencia» o «sospechoso»:** el navegador no conoce el archivo, nada más. Si lo has descargado desde la [página oficial del proyecto](https://github.com/shinobi-karaoke/shinobi-karaoke/releases), puedes conservarlo.
+- **«Peligroso», «virus» o «malware»:** el navegador ha encontrado algo malo en el archivo. **No lo conserves** y [cuéntanoslo](https://github.com/shinobi-karaoke/shinobi-karaoke/issues).
 
 **En Chrome:** abre el panel de descargas (el icono de la flecha hacia abajo, arriba a la derecha; o pulsa Ctrl + J, en Mac Cmd + Mayús + J). Junto al archivo bloqueado, pulsa el botón para descargarlo igualmente, por ejemplo **Descargar archivo sospechoso** o **Conservar**. Si Chrome te pide confirmarlo, vuelve a pulsarlo. ⟦P18⟧
 
@@ -332,19 +332,19 @@ Cuando veas **Todo listo**, pulsa **Empezar** y ya podrás añadir tu primera ca
 
 - **macOS dice que la app no es compatible con este Mac (o no se abre en absoluto):** abre el menú Apple → **Acerca de este Mac** (o **Acerca de esta Mac**). ⟦P9⟧
   - Si pone **Chip**: tu versión de macOS es demasiado antigua. Actualízala gratis, como explica Apple en [Actualizar macOS en el Mac](https://support.apple.com/es-es/108382), y vuelve a abrir la app.
-  - Si pone **Procesador** (Intel…): tu Mac no es compatible; Shinobi Karaoke solo funciona, por ahora, en Mac con chip Apple. Puedes pedir que lo soportemos en las [incidencias del proyecto](https://github.com/Gomonsoft/shinobi-karaoke/issues).
+  - Si pone **Procesador** (Intel…): tu Mac no es compatible; Shinobi Karaoke solo funciona, por ahora, en Mac con chip Apple. Puedes pedir que lo soportemos en las [incidencias del proyecto](https://github.com/shinobi-karaoke/shinobi-karaoke/issues).
 - **La app se abre pero dice «Necesitas actualizar macOS»:** tu Mac tiene chip Apple pero una versión de macOS anterior a la 14. Actualízalo gratis y vuelve a abrir la app. Apple lo explica en [Actualizar macOS en el Mac](https://support.apple.com/es-es/108382).
 - **No encuentro «Abrir igualmente»:** el botón solo aparece durante una hora, más o menos, después de intentar abrir la app. Vuelve a abrirla desde **Aplicaciones**, pulsa **Aceptar** (o **Listo**) y entra de nuevo en **Privacidad y seguridad**. ⟦P6⟧
-- **macOS dice que la app está dañada:** vuelve a descargarla desde la página oficial, por si la descarga falló. Si se repite, [cuéntanoslo](https://github.com/Gomonsoft/shinobi-karaoke/issues). ⟦P15⟧
+- **macOS dice que la app está dañada:** vuelve a descargarla desde la página oficial, por si la descarga falló. Si se repite, [cuéntanoslo](https://github.com/shinobi-karaoke/shinobi-karaoke/issues). ⟦P15⟧
 
 ### En Linux
 
-- **El AppImage no abre:** prueba el archivo `.deb` si tu sistema lo admite y, si no, [cuéntanoslo](https://github.com/Gomonsoft/shinobi-karaoke/issues). ⟦P16⟧
+- **El AppImage no abre:** prueba el archivo `.deb` si tu sistema lo admite y, si no, [cuéntanoslo](https://github.com/shinobi-karaoke/shinobi-karaoke/issues). ⟦P16⟧
 - **La app dice «Tu equipo no es compatible todavía»:** tu equipo tiene un procesador ARM, y por ahora solo funciona en los de 64 bits (x64).
 
 ### Si nada de esto te ayuda
 
-Abre una [incidencia](https://github.com/Gomonsoft/shinobi-karaoke/issues) y cuéntanos qué sistema usas, qué archivo descargaste y qué mensaje ves. Si la app llega a abrirse, pulsa **Copiar detalles** y pégalos en la incidencia.
+Abre una [incidencia](https://github.com/shinobi-karaoke/shinobi-karaoke/issues) y cuéntanos qué sistema usas, qué archivo descargaste y qué mensaje ves. Si la app llega a abrirse, pulsa **Copiar detalles** y pégalos en la incidencia.
 
 ## Desinstalar
 
@@ -411,7 +411,7 @@ Texto final, sin marcadores. La línea de Linux corresponde a la opción provisi
 
 Los Mac con procesador Intel no son compatibles por ahora. Los archivos **Source code** son el código fuente, no la app.
 
-La app no está firmada: tu navegador y tu sistema pueden avisarte la primera vez. **[Lee la guía de instalación](https://github.com/Gomonsoft/shinobi-karaoke/blob/main/INSTALAR.md)** antes de abrirla.
+La app no está firmada: tu navegador y tu sistema pueden avisarte la primera vez. **[Lee la guía de instalación](https://github.com/shinobi-karaoke/shinobi-karaoke/blob/main/INSTALAR.md)** antes de abrirla.
 
 Si quieres comprobar la descarga, las sumas de verificación están en `SHA256SUMS.txt`.
 ```
@@ -454,9 +454,9 @@ La compone el workflow debajo de la parte 1. Texto final, con los valores de la 
 
 {LISTA_GENERADA}
 
-**Todos los cambios:** [{ETIQUETA_ANTERIOR}…{ETIQUETA}](https://github.com/Gomonsoft/shinobi-karaoke/compare/{ETIQUETA_ANTERIOR}...{ETIQUETA})
+**Todos los cambios:** [{ETIQUETA_ANTERIOR}…{ETIQUETA}](https://github.com/shinobi-karaoke/shinobi-karaoke/compare/{ETIQUETA_ANTERIOR}...{ETIQUETA})
 
-**Compilación:** `{NUMERO}`, del commit [`{HASH}`](https://github.com/Gomonsoft/shinobi-karaoke/commit/{SHA_COMPLETO}). Los instaladores se construyeron y se probaron en [esta ejecución de «Empaquetado y publicación»]({RUN_URL}).
+**Compilación:** `{NUMERO}`, del commit [`{HASH}`](https://github.com/shinobi-karaoke/shinobi-karaoke/commit/{SHA_COMPLETO}). Los instaladores se construyeron y se probaron en [esta ejecución de «Empaquetado y publicación»]({RUN_URL}).
 ```
 
 - `{LISTA_GENERADA}`: la lista de PR de GitHub (una línea por PR con su autor; GitHub la escribe en inglés y se deja así). Sus encabezados se traducen: `## What's Changed` desaparece (lo sustituye «Qué cambió»), `## New Contributors` → `### Personas que colaboran por primera vez`, y la línea `**Full Changelog**: …` se quita (la sustituye «Todos los cambios»). Si no hay ningún PR en el intervalo: `No hay solicitudes de cambio (PR) en este intervalo: mira todos los cambios en la comparación.` Si traducir no es viable, se acepta el bloque de GitHub tal cual debajo de «Qué cambió» (0142).
@@ -470,16 +470,16 @@ Ejemplo (alpha.3, con alpha.2 publicada):
 
 ## Qué cambió
 
-* Corrige el barrido en líneas largas by @Gomonsoft in https://github.com/Gomonsoft/shinobi-karaoke/pull/58
+* Corrige el barrido en líneas largas by @Gomonsoft in https://github.com/shinobi-karaoke/shinobi-karaoke/pull/58
 
-**Todos los cambios:** [v0.2.0-alpha.2…v0.2.0-alpha.3](https://github.com/Gomonsoft/shinobi-karaoke/compare/v0.2.0-alpha.2...v0.2.0-alpha.3)
+**Todos los cambios:** [v0.2.0-alpha.2…v0.2.0-alpha.3](https://github.com/shinobi-karaoke/shinobi-karaoke/compare/v0.2.0-alpha.2...v0.2.0-alpha.3)
 
-**Compilación:** `0.2.0-alpha.3-1301`, del commit [`5b8e2d0`](https://github.com/Gomonsoft/shinobi-karaoke/commit/5b8e2d0…). Los instaladores se construyeron y se probaron en [esta ejecución de «Empaquetado y publicación»](https://github.com/Gomonsoft/shinobi-karaoke/actions/runs/…).
+**Compilación:** `0.2.0-alpha.3-1301`, del commit [`5b8e2d0`](https://github.com/shinobi-karaoke/shinobi-karaoke/commit/5b8e2d0…). Los instaladores se construyeron y se probaron en [esta ejecución de «Empaquetado y publicación»](https://github.com/shinobi-karaoke/shinobi-karaoke/actions/runs/…).
 ```
 
 ## §3b. Canal de compilaciones de desarrollo (fase 10)
 
-Como los repositorios de binarios de RPCS3: un repositorio aparte, **`Gomonsoft/shinobi-karaoke-builds`**, con **una *Release* por compilación** nocturna de `develop` (solo las noches en que hubo cambios). Así las *Releases* del repositorio principal son solo versiones y su «Latest» sigue significando «última versión». No se copia el modelo de RPCS3 de no tener versiones estables: este canal es para probar, no la forma normal de descargar.
+Como los repositorios de binarios de RPCS3: un repositorio aparte, **`shinobi-karaoke/shinobi-karaoke-builds`**, con **una *Release* por compilación** nocturna de `develop` (solo las noches en que hubo cambios). Así las *Releases* del repositorio principal son solo versiones y su «Latest» sigue significando «última versión». No se copia el modelo de RPCS3 de no tener versiones estables: este canal es para probar, no la forma normal de descargar.
 
 ### Qué ve quien llega
 
@@ -505,11 +505,11 @@ Ejemplo: `Shinobi-Karaoke-desarrollo-0.2.0-alpha.3-1260-Windows-x64.exe`. El App
 ### Cuerpo de cada compilación (texto fijo)
 
 ```markdown
-**Compilación de desarrollo `{NUMERO}` de Shinobi Karaoke**, hecha automáticamente el {FECHA} a partir del commit [`{HASH}`](https://github.com/Gomonsoft/shinobi-karaoke/commit/{SHA_COMPLETO}) de la rama `develop`.
+**Compilación de desarrollo `{NUMERO}` de Shinobi Karaoke**, hecha automáticamente el {FECHA} a partir del commit [`{HASH}`](https://github.com/shinobi-karaoke/shinobi-karaoke/commit/{SHA_COMPLETO}) de la rama `develop`.
 
 > **Esto no es una versión publicada.** Sirve para probar los últimos cambios antes de que salgan en una versión. Nadie la ha probado a mano: puede fallar, no abrirse o estropear lo que hagas con ella.
 >
-> **Si solo quieres usar Shinobi Karaoke, descárgalo desde [su página](https://github.com/Gomonsoft/shinobi-karaoke#descargar).**
+> **Si solo quieres usar Shinobi Karaoke, descárgalo desde [su página](https://github.com/shinobi-karaoke/shinobi-karaoke#descargar).**
 >
 > Se instala en lugar de la versión que tengas y usa tu misma biblioteca de canciones. Antes de instalarla, haz una copia: en la app, entra en **Ajustes → Abrir carpeta de datos** y copia la carpeta **biblioteca** a otro sitio. Si después vuelves a la versión publicada, puede que no abra lo que guardaste con esta compilación.
 
@@ -524,15 +524,15 @@ Ejemplo: `Shinobi-Karaoke-desarrollo-0.2.0-alpha.3-1260-Windows-x64.exe`. El App
 - **Linux (otras distribuciones):** `{ARCHIVO_APPIMAGE}` · {TAMANO_APPIMAGE}
   SHA-256: `{SHA256_APPIMAGE}`
 
-La app no está firmada: tu navegador y tu sistema pueden avisarte. Sigue la [guía de instalación](https://github.com/Gomonsoft/shinobi-karaoke/blob/main/INSTALAR.md); los pasos son los mismos, aunque aquí los archivos llevan además el número de compilación.
+La app no está firmada: tu navegador y tu sistema pueden avisarte. Sigue la [guía de instalación](https://github.com/shinobi-karaoke/shinobi-karaoke/blob/main/INSTALAR.md); los pasos son los mismos, aunque aquí los archivos llevan además el número de compilación.
 
 ### De dónde sale
 
-- **Cambios desde la compilación anterior:** [{HASH_ANTERIOR}…{HASH}](https://github.com/Gomonsoft/shinobi-karaoke/compare/{HASH_ANTERIOR}...{HASH})
+- **Cambios desde la compilación anterior:** [{HASH_ANTERIOR}…{HASH}](https://github.com/shinobi-karaoke/shinobi-karaoke/compare/{HASH_ANTERIOR}...{HASH})
 - **Construida y probada en:** [esta ejecución del CI]({RUN_URL})
-- **Código fuente:** el del commit [`{HASH}`](https://github.com/Gomonsoft/shinobi-karaoke/tree/{SHA_COMPLETO}). Los archivos «Source code» de esta página son los de este repositorio de compilaciones, no los de la app.
+- **Código fuente:** el del commit [`{HASH}`](https://github.com/shinobi-karaoke/shinobi-karaoke/tree/{SHA_COMPLETO}). Los archivos «Source code» de esta página son los de este repositorio de compilaciones, no los de la app.
 
-¿Has encontrado un fallo? [Cuéntanoslo](https://github.com/Gomonsoft/shinobi-karaoke/issues) e indica el número de compilación (`{NUMERO}`). Lo encontrarás también en la app, en **Ajustes → Acerca de**, y al final de los detalles de error que copies.
+¿Has encontrado un fallo? [Cuéntanoslo](https://github.com/shinobi-karaoke/shinobi-karaoke/issues) e indica el número de compilación (`{NUMERO}`). Lo encontrarás también en la app, en **Ajustes → Acerca de**, y al final de los detalles de error que copies.
 ```
 
 - `{FECHA}`: fecha larga en español y en UTC, «22 de noviembre de 2026».
@@ -545,15 +545,15 @@ La app no está firmada: tu navegador y tu sistema pueden avisarte. Sigue la [gu
 ```markdown
 # Compilaciones de desarrollo de Shinobi Karaoke
 
-> **Si solo quieres usar Shinobi Karaoke, este no es el sitio.** Descarga la última versión desde el [repositorio principal](https://github.com/Gomonsoft/shinobi-karaoke#descargar).
+> **Si solo quieres usar Shinobi Karaoke, este no es el sitio.** Descarga la última versión desde el [repositorio principal](https://github.com/shinobi-karaoke/shinobi-karaoke#descargar).
 
 Aquí se publica automáticamente una compilación de la rama `develop` cada noche en que hubo cambios. Sirven para probar arreglos y novedades antes de que salgan en una versión. Nadie las prueba a mano: pueden fallar o no abrirse.
 
-- **[La compilación más reciente](https://github.com/Gomonsoft/shinobi-karaoke-builds/releases/latest)** · [Todas las compilaciones](https://github.com/Gomonsoft/shinobi-karaoke-builds/releases)
+- **[La compilación más reciente](https://github.com/shinobi-karaoke/shinobi-karaoke-builds/releases/latest)** · [Todas las compilaciones](https://github.com/shinobi-karaoke/shinobi-karaoke-builds/releases)
 - Cada compilación se llama por su número, por ejemplo `0.2.0-alpha.3-1260`: la versión en la que se está trabajando y el número de compilación. El mismo número aparece en la app, en **Ajustes → Acerca de**.
 - Se instalan en lugar de la versión que tengas y usan tu misma biblioteca de canciones. Haz una copia antes: **Ajustes → Abrir carpeta de datos** y copia la carpeta **biblioteca**.
-- Los fallos se cuentan en las [incidencias del proyecto](https://github.com/Gomonsoft/shinobi-karaoke/issues), con el número de compilación.
-- El código fuente de cada compilación es el del commit que enlaza su página, en el [repositorio principal](https://github.com/Gomonsoft/shinobi-karaoke).
+- Los fallos se cuentan en las [incidencias del proyecto](https://github.com/shinobi-karaoke/shinobi-karaoke/issues), con el número de compilación.
+- El código fuente de cada compilación es el del commit que enlaza su página, en el [repositorio principal](https://github.com/shinobi-karaoke/shinobi-karaoke).
 ```
 
 - «La versión en la que se está trabajando» supone que `develop` sube a la siguiente previa justo después de publicar (0142, punto 2). Si el arquitecto decide otra cosa, la frase pasa a «la última versión de la que parte».
@@ -566,14 +566,14 @@ Aquí se publica automáticamente una compilación de la rama `develop` cada noc
 | Archivo de Mac | `Shinobi-Karaoke-Mac-chip-Apple.dmg` | Definitivo (0040) |
 | AppImage | `Shinobi-Karaoke-Linux-x64.AppImage` | Definitivo (0040); su publicación depende de ⟦R0045⟧ |
 | `.deb` | `shinobi-karaoke-linux-x64.deb`; paquete `shinobi-karaoke` | Definitivo (0040) |
-| `{ENLACE_WINDOWS}`, `{ENLACE_MAC}`, `{ENLACE_DEB}`, `{ENLACE_APPIMAGE}` | `https://github.com/Gomonsoft/shinobi-karaoke/releases/latest/download/` + el nombre del archivo, sin versión (0040) | ⟦R0035⟧ Solo en E1. `latest` excluye las *pre-releases* (ADR 0020 §2): en E½ darían 404 y no se usan |
-| Enlaces de E½ (fase 10) | `https://github.com/Gomonsoft/shinobi-karaoke/releases/download/v{VERSION}/` + el nombre del archivo; novedades: `…/releases/tag/v{VERSION}` | `{VERSION}` = última *pre-release* pública. Se actualizan los 5 a la vez en cada alfa; quién y cómo: 0142 (provisional `version:subir` / `version:comprobar`) |
+| `{ENLACE_WINDOWS}`, `{ENLACE_MAC}`, `{ENLACE_DEB}`, `{ENLACE_APPIMAGE}` | `https://github.com/shinobi-karaoke/shinobi-karaoke/releases/latest/download/` + el nombre del archivo, sin versión (0040) | ⟦R0035⟧ Solo en E1. `latest` excluye las *pre-releases* (ADR 0020 §2): en E½ darían 404 y no se usan |
+| Enlaces de E½ (fase 10) | `https://github.com/shinobi-karaoke/shinobi-karaoke/releases/download/v{VERSION}/` + el nombre del archivo; novedades: `…/releases/tag/v{VERSION}` | `{VERSION}` = última *pre-release* pública. Se actualizan los 5 a la vez en cada alfa; quién y cómo: 0142 (provisional `version:subir` / `version:comprobar`) |
 | Botones | `lanzamientos/descarga/descargar-{windows,mac,deb,appimage}.svg` | §1.4. Los mismos en E½ y E1 |
-| Notas, parte 2 (§3) | `{LISTA_GENERADA}`, `{ETIQUETA}`, `{ETIQUETA_ANTERIOR}`, `{NUMERO}`, `{HASH}` (7 caracteres), `{SHA_COMPLETO}`, `{RUN_URL}` (`https://github.com/Gomonsoft/shinobi-karaoke/actions/runs/<id>`) | Los rellena el workflow. Origen de N y del hash: 0142 |
-| Repositorio de compilaciones | `https://github.com/Gomonsoft/shinobi-karaoke-builds` (`/releases`, `/releases/latest`) | Por crear (plan, fase 10). Debe ser **público**: comprobar los enlaces sin sesión antes de citarlo en el README (§1.5) |
+| Notas, parte 2 (§3) | `{LISTA_GENERADA}`, `{ETIQUETA}`, `{ETIQUETA_ANTERIOR}`, `{NUMERO}`, `{HASH}` (7 caracteres), `{SHA_COMPLETO}`, `{RUN_URL}` (`https://github.com/shinobi-karaoke/shinobi-karaoke/actions/runs/<id>`) | Los rellena el workflow. Origen de N y del hash: 0142 |
+| Repositorio de compilaciones | `https://github.com/shinobi-karaoke/shinobi-karaoke-builds` (`/releases`, `/releases/latest`) | Por crear (plan, fase 10). Debe ser **público**: comprobar los enlaces sin sesión antes de citarlo en el README (§1.5) |
 | Archivos del canal de desarrollo (§3b) | `Shinobi-Karaoke-desarrollo-{NUMERO}-Windows-x64.exe` y los otros tres de la tabla de §3b, más `SHA256SUMS.txt` | Provisional 0142 |
 | Cuerpo del canal (§3b) | `{FECHA}`, `{ARCHIVO_…}`, `{TAMANO_…}`, `{SHA256_…}`, `{HASH_ANTERIOR}` y los de la parte 2 | Los rellena el workflow; falla si queda alguno sin sustituir |
-| Página de versiones e incidencias | `https://github.com/Gomonsoft/shinobi-karaoke/releases` y `/issues` | ⟦R0035⟧ El repositorio es privado y responde 404 sin sesión (arquitecto, 2026-11-06). **Hay que comprobar los enlaces sin sesión antes de publicar** |
+| Página de versiones e incidencias | `https://github.com/shinobi-karaoke/shinobi-karaoke/releases` y `/issues` | ⟦R0035⟧ El repositorio es privado y responde 404 sin sesión (arquitecto, 2026-11-06). **Hay que comprobar los enlaces sin sesión antes de publicar** |
 | Actualizar macOS | `https://support.apple.com/es-es/108382` | Comprobada el 2026-11-06 |
 | Control inteligente de aplicaciones | `https://support.microsoft.com/es-es/windows/control-de-aplicaciones-inteligente-preguntas-frecuentes-285ea03d-fa88-4d56-882e-6698afdb7003` | Comprobada el 2026-11-06 |
 
@@ -770,19 +770,19 @@ Las compilaciones de desarrollo **no avisan** de versiones nuevas ni se conectan
 ```
 
 ```markdown
-- Las compilaciones de desarrollo no avisan de versiones nuevas. Para tener la última, vuelve a [la compilación más reciente](https://github.com/Gomonsoft/shinobi-karaoke-builds/releases/latest).
+- Las compilaciones de desarrollo no avisan de versiones nuevas. Para tener la última, vuelve a [la compilación más reciente](https://github.com/shinobi-karaoke/shinobi-karaoke-builds/releases/latest).
 ```
 
 ### §F3.5 Enlaces que abre la app
 
 | Acción en la app | Dirección | Notas |
 |---|---|---|
-| Ver novedades | `https://github.com/Gomonsoft/shinobi-karaoke/releases/tag/v{versión}` | Vale para preliminares y estables. |
-| Descargar (Windows) | `https://github.com/Gomonsoft/shinobi-karaoke/releases/download/v{versión}/Shinobi-Karaoke-Windows-x64.exe` | Nombres de §4 (0040), sin versión en el archivo. |
+| Ver novedades | `https://github.com/shinobi-karaoke/shinobi-karaoke/releases/tag/v{versión}` | Vale para preliminares y estables. |
+| Descargar (Windows) | `https://github.com/shinobi-karaoke/shinobi-karaoke/releases/download/v{versión}/Shinobi-Karaoke-Windows-x64.exe` | Nombres de §4 (0040), sin versión en el archivo. |
 | Descargar (Mac) | `…/releases/download/v{versión}/Shinobi-Karaoke-Mac-chip-Apple.dmg` | |
 | Descargar (Linux) | `…/releases/download/v{versión}/Shinobi-Karaoke-Linux-x64.AppImage` si la app se ejecuta como AppImage; `…/shinobi-karaoke-linux-x64.deb` si no | ADR 0023 §5. |
 | Descargar (la versión no trae ese archivo) | La página de la versión (la de «Ver novedades») | Por ejemplo, si el AppImage deja de publicarse (0045). |
-| Guía de instalación | `https://github.com/Gomonsoft/shinobi-karaoke/blob/main/INSTALAR.md#actualizar-a-una-versión-nueva` | |
+| Guía de instalación | `https://github.com/shinobi-karaoke/shinobi-karaoke/blob/main/INSTALAR.md#actualizar-a-una-versión-nueva` | |
 
 - Todas están dentro del repositorio del proyecto, ya admitido en la lista de enlaces de la app. La app las construye con la versión; nunca usa direcciones de la respuesta de GitHub.
 - No se usa `/releases/latest`: no resuelve con preliminares (ADR 0020 §2) y la app ya sabe qué versión anuncia.

@@ -140,3 +140,6 @@ Fecha: 2026-11-21. Detalle en el [ADR 0020, «Revisión para 0.2.0 — fase 10»
 - **Número de compilación.** `comprobar-version` hace `checkout` con `fetch-depth: 0` para contar los commits. `construir` recibe el número, el commit y el canal como variables para `npm run build`, así que su `checkout` puede seguir siendo superficial.
 - **Lo que no cambia**: los runners, la matriz, las pruebas de humo e instalación, las cuatro acciones y sus SHA (no se añade ninguna), `permissions: contents: read` en la raíz y `retention-days: 14`. El trabajo nuevo `publicar-desarrollo` usa un secreto de este repositorio para escribir **en otro repositorio** y no hace `checkout`.
 - **Consecuencia nueva**: en un repositorio público, `schedule` se desactiva tras 60 días sin actividad (documentación de GitHub); se reactiva a mano.
+
+## Revisión (2026-12-24): una prueba de Mac
+El DMG se prueba solo en `macos-15`. «Construir» ya arranca la app empaquetada en `macos-latest`, y GitHub canceló varias publicaciones por falta de máquinas Mac. Se pierde probar la instalación del DMG en el macOS más reciente.

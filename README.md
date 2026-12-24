@@ -1,9 +1,9 @@
 # Documentación de Shinobi Karaoke
 
-Decisiones, diseño, tareas y pruebas de concepto de [Shinobi Karaoke](https://github.com/Gomonsoft/shinobi-karaoke). El código de la app vive en ese repositorio; este se monta dentro de él como submódulo en `docs/`.
+Decisiones, diseño, tareas y pruebas de concepto de [Shinobi Karaoke](https://github.com/shinobi-karaoke/shinobi-karaoke). El código de la app vive en ese repositorio; este se monta dentro de él como submódulo en `docs/`.
 
 ```sh
-git clone --recurse-submodules https://github.com/Gomonsoft/shinobi-karaoke.git
+git clone --recurse-submodules https://github.com/shinobi-karaoke/shinobi-karaoke.git
 # o, en un clon ya hecho:
 git submodule update --init
 ```
@@ -16,6 +16,7 @@ Por eso los documentos citan las rutas tal como se ven desde la app: `docs/adr/�
 |---|---|---|
 | **Producto** | | |
 | [00-vision-y-alcance.md](00-vision-y-alcance.md) | Qué es la app y qué entra en cada versión | Usuario |
+| [backlog.md](backlog.md) | **Lista única de features**: en curso, pendientes y hechas desde el último corte | Agente principal |
 | [roadmap.md](roadmap.md) | Estado de las versiones | — |
 | [versiones/](versiones/) | Por versión: plan, backlog, informes de fase y feedback | Agente principal |
 | [propuestas/](propuestas/) | Ideas fuera del alcance, una por archivo, y propuestas de diseño | Agente principal |

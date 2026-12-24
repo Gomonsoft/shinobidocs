@@ -1,14 +1,14 @@
 # Flujo de Git
 
-`develop` reúne y prueba las versiones. `main` es la rama de publicación: solo recibe un PR de `develop` cuando el usuario decide publicar.
+`develop` reúne y prueba las features. `main` es la rama de publicación: solo recibe un PR de `develop` cuando el usuario decide publicar.
 
 Cada commit, push, PR, fusión y etiqueta se pregunta antes al usuario, en los dos repositorios. Los pasos de este documento dicen cómo y en qué orden se hacen, no dan permiso para hacerlos.
 
-1. **Trabajar.** Una rama `version-X.Y.Z` por versión, creada desde `develop`, y otra con el mismo nombre en `docs/`. No hay ramas por fase ni por feature.
-2. **Integrar.** Con el CI en verde y la guía manual hecha, fusiona la rama de `docs/` en su `main`, actualiza el puntero en la rama de la versión y fusiona el PR de la versión en `develop`. El PR puede estar abierto antes como borrador para que el CI pruebe la rama.
-3. **Acumular.** `develop` puede reunir varias versiones sin pasar por `main`.
-4. **Ensayar.** Antes del PR a `main`, prepara el número y las notas, genera los instaladores desde `develop` y el usuario los prueba.
-5. **Publicar.** PR de `develop` a `main`, fusión y etiqueta sobre el commit de `main`.
+1. **Trabajar.** Una rama `feature/<nombre>` por feature, creada desde `develop`, y otra con el mismo nombre en `docs/` si cambia la documentación. No hay fases ni versiones planeadas: la lista está en [backlog.md](backlog.md).
+2. **Integrar.** Un PR por feature hacia `develop`. Con «CI listo» en verde, fusiona la rama de `docs/` en su `main` y después el PR de la feature. Se puede abrir antes como borrador para que el CI pruebe la rama.
+3. **Acumular.** `develop` reúne features hasta que el usuario decide hacer un corte. Mientras hay un ensayo o una publicación en marcha, no se fusiona nada más en `develop`: lo publicado tiene que ser lo probado.
+4. **Cortar y ensayar.** Se elige el número y se escriben las notas a partir de «Hecho desde el último corte»; se generan los instaladores desde `develop` y el usuario los prueba.
+5. **Publicar.** PR de `develop` a `main`, fusión y etiqueta sobre el commit de `main`. Después se vacía «Hecho desde el último corte».
 
 Los pasos 4 y 5 se detallan en [Publicar una versión](#publicar-una-versión).
 
@@ -18,12 +18,12 @@ La app y su documentación viven separadas desde el 2026-11-22:
 
 | Repositorio | Contenido |
 |---|---|
-| `Gomonsoft/shinobi-karaoke` | Código (`app/`, `worker/`), CI y `lanzamientos/` (notas de versión, botones de descarga y plantilla del README). |
-| `Gomonsoft/shinobidocs` | Esta documentación y `docs/spikes/`. Se monta en la app como submódulo en `docs/`. |
+| `shinobi-karaoke/shinobi-karaoke` | Código (`app/`, `worker/`), CI y `lanzamientos/` (notas de versión, botones de descarga y plantilla del README). |
+| `shinobi-karaoke/shinobidocs` | Esta documentación y `docs/spikes/`. Se monta en la app como submódulo en `docs/`. |
 
 Un cambio que toca documentación son dos commits:
 
-1. En `docs/` (este repositorio): confirma y sube a la rama `version-X.Y.Z` de la versión en curso. Se fusiona en `main` al integrar la versión.
+1. En `docs/` (este repositorio): confirma y sube a la rama `feature/<nombre>`. Se fusiona en `main` al integrar la feature.
    ```sh
    cd docs
    git add -A && git commit -m "…" && git push
@@ -43,7 +43,7 @@ Cada versión publicada tiene su *Release* en GitHub, creada por el workflow `em
 **Número de versión** (provisional mientras [0036](preguntas/0036-numero-de-version-y-politica-de-versiones.md) siga abierta): uno solo para app y worker, en SemVer. Las versiones preliminares llevan sufijo numerado: `0.2.0-alpha.1`, `0.2.0-alpha.2`, `0.2.0-beta.1`, `0.2.0-rc.1`. Con sufijo, la *Release* es *pre-release* y no pasa a "Latest". Un número publicado no se reutiliza: un error se corrige con el siguiente.
 
 ### Publicar una versión
-1. En la rama de la versión, antes de integrarla en `develop`, sube el número y revisa el cambio. Si `develop` reúne varias versiones, hazlo en la última:
+1. En una rama `corte/<versión>` creada desde `develop`, sube el número y revisa el cambio:
    ```sh
    cd app
    npm run version:subir -- 0.2.0-alpha.1
@@ -64,15 +64,15 @@ Cada versión publicada tiene su *Release* en GitHub, creada por el workflow `em
 7. Justo después de publicar `vX.Y.Z-pre.N`, sube `develop` a la siguiente previa (`-pre.N+1`) con `npm run version:subir` y abre un PR propio hacia `develop` ([ADR 0020](adr/0020-publicacion-en-github-releases-y-politica-de-versiones.md), fase 10 §2). Así ninguna compilación de desarrollo lleva el número de una versión ya publicada.
 
 ### Canal de compilaciones de desarrollo
-Cada compilación de `develop` se publica como una *Release* en `Gomonsoft/shinobi-karaoke-builds`, un repositorio público aparte, para que las *Releases* de este repositorio sean solo versiones y su «Latest» siga siendo la última versión. Es el mismo `empaquetado.yml`: construye y prueba los instaladores y, si el canal está configurado, publica con el título `<versión>-<N>` y la etiqueta `build-<SHA de 40>` ([ADR 0020](adr/0020-publicacion-en-github-releases-y-politica-de-versiones.md), fase 10 §1 y §4; [spec 09 §3b](ux/09-descarga-e-instalacion.md#3b-canal-de-compilaciones-de-desarrollo-fase-10)).
+Cada compilación de `develop` se publica como una *Release* en `shinobi-karaoke/shinobi-karaoke-builds`, un repositorio público aparte, para que las *Releases* de este repositorio sean solo versiones y su «Latest» siga siendo la última versión. Es el mismo `empaquetado.yml`: construye y prueba los instaladores y, si el canal está configurado, publica con el título `<versión>-<N>` y la etiqueta `build-<SHA de 40>` ([ADR 0020](adr/0020-publicacion-en-github-releases-y-politica-de-versiones.md), fase 10 §1 y §4; [spec 09 §3b](ux/09-descarga-e-instalacion.md#3b-canal-de-compilaciones-de-desarrollo-fase-10)).
 
 - **En retirada** (decisión del usuario, 2026-12-24): nunca se configuró. Ya no hay ejecución nocturna; el resto se quita después de publicar la 0.2.3.
 - **A mano.** `gh workflow run empaquetado.yml --ref develop` construye y, con el canal configurado, publica. Contra otra rama (`--ref alpha-2`) hace un ensayo: construye, prueba y sube el artefacto `compilacion-<versión>-<N>` sin publicar. El archivo tiene que estar en `main`.
 - **Misma app.** Una compilación se instala en lugar de la versión publicada y usa la misma carpeta de datos (provisional, [0143](preguntas/0143-canal-de-desarrollo-configuracion-y-carpeta-de-datos.md)); el cuerpo de cada compilación pide copiar la carpeta `biblioteca` antes.
 - **Pasos del usuario para activarlo** (hasta entonces no se publica nada):
-  1. Crea el repositorio **público** `Gomonsoft/shinobi-karaoke-builds` con un commit inicial cuyo README sea [`versiones/0.2.0/compilaciones-README.md`](versiones/0.2.0/compilaciones-README.md). Opcional: *immutable releases*.
+  1. Crea el repositorio **público** `shinobi-karaoke/shinobi-karaoke-builds` con un commit inicial cuyo README sea [`versiones/0.2.0/compilaciones-README.md`](versiones/0.2.0/compilaciones-README.md). Opcional: *immutable releases*.
   2. Crea un token *fine-grained*: propietario `Gomonsoft`, acceso solo a `shinobi-karaoke-builds`, permiso **Contents: Read and write**, caducidad de un año como máximo. Si la organización pide aprobación, apruébalo.
-  3. En este repositorio (Settings → Secrets and variables → Actions) crea el secreto `COMPILACIONES_TOKEN` con el token y la variable `COMPILACIONES_REPO` = `Gomonsoft/shinobi-karaoke-builds`.
+  3. En este repositorio (Settings → Secrets and variables → Actions) crea el secreto `COMPILACIONES_TOKEN` con el token y la variable `COMPILACIONES_REPO` = `shinobi-karaoke/shinobi-karaoke-builds`.
   4. Protege `develop` contra *force push* y borrado: cada compilación enlaza al commit de su código fuente (GPL).
 - **Si falla.** Un token caducado o sin permiso hace **fallar** `publicar-desarrollo` (a propósito, para que se vea). Renuévalo antes de que caduque. Si una ejecución publica y otra se adelantó, la segunda avisa y termina en verde.
 

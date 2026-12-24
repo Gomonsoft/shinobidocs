@@ -4,21 +4,21 @@ Un solo agente principal lleva cada tarea de principio a fin: decide, diseña, i
 
 | Skill | Cuándo | Escribe en |
 |---|---|---|
-| `decision-tecnica` | Elegir tecnología, cambiar la arquitectura, desglosar una versión | `docs/adr/`, `docs/arquitectura.md`, `docs/tareas/` |
+| `decision-tecnica` | Elegir tecnología, cambiar la arquitectura, desglosar una feature | `docs/adr/`, `docs/arquitectura.md`, `docs/tareas/` |
 | `spec-ux` | Antes de crear o cambiar una vista | `docs/ux/` |
 | `pruebas-y-ci` | Suite crítica, fallos del CI y guías manuales | `app/e2e/criticos/`, `docs/pruebas.md`, `docs/Test-manuales/` |
 
 > Hasta la 0.2.3 el trabajo se repartía entre cuatro agentes (`arquitecto`, `disenador-ux`, `programador` y `qa`). Los documentos anteriores conservan esos nombres como registro histórico. Una pregunta abierta dirigida a uno de esos roles la resuelve ahora el agente principal.
 
-## Ciclo de una versión
-1. Decidir lo técnico que falte (ADR) y escribir o actualizar las specs afectadas.
-2. Desglosar la versión en tareas y añadirlas a su backlog.
-3. Implementar tarea a tarea en la rama de la versión, con las pruebas de feedback mínimas ([estrategia de pruebas](pruebas.md)).
+## Ciclo de una feature
+1. Tomarla de [backlog.md](backlog.md) y pasarla a «En curso».
+2. Decidir lo técnico que falte (ADR) y escribir o actualizar la spec. Si cambia lo que se ve, primero una maqueta que aprueba el usuario.
+3. Implementarla en su rama, con las pruebas de feedback mínimas ([estrategia de pruebas](pruebas.md)). Una tarea en `docs/tareas/` solo si hace falta desglosar o dejar notas.
 4. Revisar el diff en un contexto nuevo (`/code-review` en Claude Code) cuando el cambio lo merezca.
-5. El CI ejecuta la regresión completa; se clasifican y corrigen sus fallos.
-6. Escribir la guía manual de la versión, que ejecuta el usuario, y registrar ambos resultados en `docs/versiones/<versión>/`.
+5. PR a `develop`: el CI ejecuta la regresión completa; se clasifican y corrigen sus fallos.
+6. Pasarla a «Hecho desde el último corte», con lo que el usuario deba probar a mano.
 
-Hay un PR por versión hacia `develop`, y uno de `develop` hacia `main` solo para publicar. Cada commit, push, PR, fusión y etiqueta se pregunta antes. Detalle: [flujo de Git](workflow.md).
+Los cortes de versión los decide el usuario. Cada commit, push, PR, fusión y etiqueta se pregunta antes. Detalle: [flujo de Git](workflow.md).
 
 Las preguntas son solo para el usuario: las dudas técnicas o de interfaz las resuelve el agente y las documenta en el ADR, la spec o la tarea.
 
