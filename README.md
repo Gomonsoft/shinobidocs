@@ -1,9 +1,9 @@
 # Documentación de Shinobi Karaoke
 
-Decisiones, diseño, tareas y pruebas de concepto de [Shinobi Karaoke](https://github.com/Gomonsoft/shinobi-karaoke). El código de la app vive en ese repositorio; este se monta dentro de él como submódulo en `docs/`.
+Decisiones, diseño, tareas y pruebas de concepto de [Shinobi Karaoke](https://github.com/shinobi-karaoke/shinobi-karaoke). El código de la app vive en ese repositorio; este se monta dentro de él como submódulo en `docs/`.
 
 ```sh
-git clone --recurse-submodules https://github.com/Gomonsoft/shinobi-karaoke.git
+git clone --recurse-submodules https://github.com/shinobi-karaoke/shinobi-karaoke.git
 # o, en un clon ya hecho:
 git submodule update --init
 ```

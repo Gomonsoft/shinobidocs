@@ -18,7 +18,7 @@ Comprobado el 2026-11-21:
 
 | Opción | Pros | Contras |
 |---|---|---|
-| **A. `GET /repos/Gomonsoft/shinobi-karaoke/releases?per_page=30` (JSON) desde main** | Incluye previas, nombres de recursos y fecha; JSON que ya sabemos validar con Zod; 1 petición al día está muy lejos del límite | Depende de la API de GitHub (formato estable y versionado con `X-GitHub-Api-Version`) |
+| **A. `GET /repos/shinobi-karaoke/shinobi-karaoke/releases?per_page=30` (JSON) desde main** | Incluye previas, nombres de recursos y fecha; JSON que ya sabemos validar con Zod; 1 petición al día está muy lejos del límite | Depende de la API de GitHub (formato estable y versionado con `X-GitHub-Api-Version`) |
 | B. `/releases/latest` | Una sola *Release* | No ve previas: inútil mientras solo haya alfas (ADR 0020 §5) |
 | C. Feed Atom `https://github.com/<repo>/releases.atom` | Sin cuota de API | XML que parsear (dependencia o código propio); no dice si es previa ni qué recursos tiene |
 | D. Archivo `latest.json` propio como recurso de cada *Release* | Control total del formato | Otro paso en el workflow de publicación y el mismo problema de previas que B |
@@ -31,7 +31,7 @@ Opción **A**.
 ### 1. Consulta
 
 - **Quién**: `main/actualizaciones/` (`ServicioActualizaciones`), con `net.fetch` (usa el proxy del sistema, como LRCLIB, ADR 0005).
-- **Petición**: `GET https://api.github.com/repos/Gomonsoft/shinobi-karaoke/releases?per_page=30` con `credentials: 'omit'`, `cache: 'no-store'`, `redirect: 'error'` y solo las cabeceras `User-Agent: ShinobiKaraoke/<versión> (https://github.com/Gomonsoft/shinobi-karaoke)` (el mismo que LRCLIB; la API exige un `User-Agent`), `Accept: application/vnd.github+json` y `X-GitHub-Api-Version: 2022-11-28`. Tiempo máximo 10 s; cuerpo de hasta 1 MB.
+- **Petición**: `GET https://api.github.com/repos/shinobi-karaoke/shinobi-karaoke/releases?per_page=30` con `credentials: 'omit'`, `cache: 'no-store'`, `redirect: 'error'` y solo las cabeceras `User-Agent: ShinobiKaraoke/<versión> (https://github.com/shinobi-karaoke/shinobi-karaoke)` (el mismo que LRCLIB; la API exige un `User-Agent`), `Accept: application/vnd.github+json` y `X-GitHub-Api-Version: 2022-11-28`. Tiempo máximo 10 s; cuerpo de hasta 1 MB.
 - **Qué sale del equipo** (0156 §15): la IP, la versión de la app y esas cabeceras. Sin cookies (`credentials: 'omit'`; la app nunca navega por GitHub dentro de Electron), sin `Referer`, sin identificador de instalación, sistema operativo ni datos de la biblioteca. Chromium puede añadir cabeceras técnicas estándar de cualquier petición (`Accept-Encoding`, `Accept-Language`): la spec las nombra como «datos técnicos de cualquier petición web». Una prueba de integración con el doble HTTP comprueba la lista exacta de cabeceras que llegan.
 - **Sin ETag** (0156 §14): sin token no ahorra cuota y la respuesta pesa pocos KB.
 - **Validación**: Zod sobre `[{ tag_name, draft, prerelease, published_at, assets: [{ name }] }]`; el resto se ignora. Una entrada que no valida se descarta sola, no toda la respuesta.
@@ -67,7 +67,7 @@ Opción **A**.
 
 ### 5. Enlaces (0156 §18)
 
-- La app **construye** los enlaces: «Ver novedades» → `https://github.com/Gomonsoft/shinobi-karaoke/releases/tag/v<versión>`; «Descargar» → `…/releases/download/v<versión>/<archivo de este sistema>`. Nunca abre una URL que venga en la respuesta. Ya están dentro de `ENLACES_PERMITIDOS` (`github.com` + `/Gomonsoft/shinobi-karaoke`).
+- La app **construye** los enlaces: «Ver novedades» → `https://github.com/shinobi-karaoke/shinobi-karaoke/releases/tag/v<versión>`; «Descargar» → `…/releases/download/v<versión>/<archivo de este sistema>`. Nunca abre una URL que venga en la respuesta. Ya están dentro de `ENLACES_PERMITIDOS` (`github.com` + `/shinobi-karaoke/shinobi-karaoke`).
 - **Archivo de este sistema**: Windows → `.exe`; macOS → `.dmg`; Linux → `.AppImage` si `process.env.APPIMAGE` existe (lo define el runtime de AppImage y es lo que usa electron-updater para detectarlo) y `.deb` si no. Si el archivo no figura en `assets` de esa *Release*, «Descargar» abre la página de la versión.
 - **Sin autoactualización**: no se descarga ni se ejecuta nada. `publish: null` sigue en electron-builder (ADR 0020).
 

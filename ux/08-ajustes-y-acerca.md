@@ -735,7 +735,7 @@ Si la feature 9 (copia de seguridad) no estuviera en la misma versión, la frase
 **Privacidad**
 - F3-A5. La petición capturada por el doble HTTP no lleva cookies, `Referer`, identificador de instalación, sistema operativo ni ningún dato de la biblioteca: solo la ruta de la lista de versiones, un `User-Agent` con el nombre y la versión de la app y las cabeceras de la lista del ADR 0023 §1.
 - F3-A6. Con la casilla desmarcada no hay ninguna consulta automática (ni al arrancar ni a las 24 h) y «Buscar actualizaciones» sí hace una. El valor persiste al reiniciar.
-- F3-A7. La app nunca abre una URL tomada de la respuesta: «Ver novedades» y «Descargar» abren exactamente `https://github.com/Gomonsoft/shinobi-karaoke/releases/tag/v{versión}` y `…/releases/download/v{versión}/{archivo}` (comprobado con una respuesta del doble que trae otras direcciones).
+- F3-A7. La app nunca abre una URL tomada de la respuesta: «Ver novedades» y «Descargar» abren exactamente `https://github.com/shinobi-karaoke/shinobi-karaoke/releases/tag/v{versión}` y `…/releases/download/v{versión}/{archivo}` (comprobado con una respuesta del doble que trae otras direcciones).
 - F3-A8. El texto `aj.act.privacidad` está visible bajo la casilla sin abrir nada más, y asociado a ella.
 
 **Dónde se ve**
