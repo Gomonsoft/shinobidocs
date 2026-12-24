@@ -32,6 +32,9 @@ Medido en Windows 11 con el mismo código (rama `version-0.2.3.1`):
 - Negativas / riesgos: una herramienta más que mantener al día. Puede discrepar de ESLint, Prettier o `tsc` al actualizar cualquiera de ellos: si discrepan, manda la referencia. Mientras se mantenga el contraste, el CI tarda unos segundos más, no menos. macOS y Linux no se han medido en local; los comprueba el CI.
 - Impacto en UX: ninguno. Bun no se distribuye con la app, que sigue usando el Node de Electron.
 
+## Revisiones
+- 2026-12-24: `calidad:referencia` se ejecuta solo en Linux. Coincidió con Bun en Windows, macOS y Linux en los CI de la 0.2.3.
+
 ## Fuentes
 - https://bun.com/blog/bun-v1.5
 - https://bun.com/docs/runtime/check · https://bun.com/docs/lint · https://bun.com/docs/format
