@@ -161,6 +161,7 @@ Borrador → recursos → publicar es lo que exige el modo *immutable releases* 
 - Impacto en UX: nuevo caso "solo hay versiones previas" en README y notas (`preguntas/0141`). La app no cambia, salvo el número que muestran Acerca de y "Copiar información para soporte".
 
 ## Revisiones
+- 2026-12-24: **se retira el disparador nocturno** (`schedule`). Nunca publicó nada: el canal de desarrollo no se configuró. El usuario decidió retirar también el canal entero; sus trabajos y scripts se quitan después de publicar la 0.2.3 para no alterar el proceso de publicación.
 - 2026-11-21: **revisión para 0.2.0 — fase 10** (al final de este ADR): disparador nocturno y canal de compilaciones de desarrollo en `shinobi-karaoke-builds`, número de compilación y canal dentro de la app, notas en dos partes con «Qué cambió» y README con enlaces a la etiqueta como sexto sitio de la versión. §1–§4 siguen vigentes salvo lo que esa sección cambia. Responde a `preguntas/0142`. Tareas 0248–0255.
 - 2026-11-20: creado. Amplía el ADR 0013 §1 (disparador y permisos) sin cambiar `construir` ni `probar-instalador`. Responde de forma provisional a `preguntas/0036` (§2) y concreta el flujo que la tarea 0142 dejaba "para una revisión del ADR 0013". Tareas 0191–0195.
 
