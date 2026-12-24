@@ -44,7 +44,7 @@ Siempre, antes de dar una tarea por terminada: `npm run typecheck`, `npm run lin
 
 ## Regresión en el CI
 
-- Cada versión abre pronto un **PR borrador** de `version-X.Y.Z` a `develop`; cada push ejecuta `ci.yml` completo en los tres sistemas. Al entrar en `develop` o `main` solo se repite en Linux.
+- Cada feature abre un PR de `feature/<nombre>` a `develop` (puede ser borrador); cada push ejecuta `ci.yml` completo en los tres sistemas. Al entrar en `develop` o `main` solo se repite en Linux.
 - Los E2E van en Linux, repartidos por archivos en tres máquinas (`e2e (1/3)`…). En el CI hay **un reintento**: lo que solo pasa a la segunda sale como `flaky` en el resumen y se clasifica igual que un fallo.
 - Si un E2E falla, el artefacto `e2e-fallos-N` guarda 7 días el error y la traza. Con Electron la traza trae los pasos, sin capturas de la ventana.
 - **`CI listo`** resume el resultado: falla si algún trabajo falla o se cancela, también si GitHub no asigna un Mac (se relanza con `gh run rerun <id> --failed`).

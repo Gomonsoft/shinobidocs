@@ -16,6 +16,7 @@ Por eso los documentos citan las rutas tal como se ven desde la app: `docs/adr/�
 |---|---|---|
 | **Producto** | | |
 | [00-vision-y-alcance.md](00-vision-y-alcance.md) | Qué es la app y qué entra en cada versión | Usuario |
+| [backlog.md](backlog.md) | **Lista única de features**: en curso, pendientes y hechas desde el último corte | Agente principal |
 | [roadmap.md](roadmap.md) | Estado de las versiones | — |
 | [versiones/](versiones/) | Por versión: plan, backlog, informes de fase y feedback | Agente principal |
 | [propuestas/](propuestas/) | Ideas fuera del alcance, una por archivo, y propuestas de diseño | Agente principal |

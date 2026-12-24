@@ -1,14 +1,14 @@
 # Flujo de Git
 
-`develop` reúne y prueba las versiones. `main` es la rama de publicación: solo recibe un PR de `develop` cuando el usuario decide publicar.
+`develop` reúne y prueba las features. `main` es la rama de publicación: solo recibe un PR de `develop` cuando el usuario decide publicar.
 
 Cada commit, push, PR, fusión y etiqueta se pregunta antes al usuario, en los dos repositorios. Los pasos de este documento dicen cómo y en qué orden se hacen, no dan permiso para hacerlos.
 
-1. **Trabajar.** Una rama `version-X.Y.Z` por versión, creada desde `develop`, y otra con el mismo nombre en `docs/`. No hay ramas por fase ni por feature.
-2. **Integrar.** Con el CI en verde y la guía manual hecha, fusiona la rama de `docs/` en su `main`, actualiza el puntero en la rama de la versión y fusiona el PR de la versión en `develop`. El PR puede estar abierto antes como borrador para que el CI pruebe la rama.
-3. **Acumular.** `develop` puede reunir varias versiones sin pasar por `main`.
-4. **Ensayar.** Antes del PR a `main`, prepara el número y las notas, genera los instaladores desde `develop` y el usuario los prueba.
-5. **Publicar.** PR de `develop` a `main`, fusión y etiqueta sobre el commit de `main`.
+1. **Trabajar.** Una rama `feature/<nombre>` por feature, creada desde `develop`, y otra con el mismo nombre en `docs/` si cambia la documentación. No hay fases ni versiones planeadas: la lista está en [backlog.md](backlog.md).
+2. **Integrar.** Un PR por feature hacia `develop`. Con «CI listo» en verde, fusiona la rama de `docs/` en su `main` y después el PR de la feature. Se puede abrir antes como borrador para que el CI pruebe la rama.
+3. **Acumular.** `develop` reúne features hasta que el usuario decide hacer un corte. Mientras hay un ensayo o una publicación en marcha, no se fusiona nada más en `develop`: lo publicado tiene que ser lo probado.
+4. **Cortar y ensayar.** Se elige el número y se escriben las notas a partir de «Hecho desde el último corte»; se generan los instaladores desde `develop` y el usuario los prueba.
+5. **Publicar.** PR de `develop` a `main`, fusión y etiqueta sobre el commit de `main`. Después se vacía «Hecho desde el último corte».
 
 Los pasos 4 y 5 se detallan en [Publicar una versión](#publicar-una-versión).
 
@@ -23,7 +23,7 @@ La app y su documentación viven separadas desde el 2026-11-22:
 
 Un cambio que toca documentación son dos commits:
 
-1. En `docs/` (este repositorio): confirma y sube a la rama `version-X.Y.Z` de la versión en curso. Se fusiona en `main` al integrar la versión.
+1. En `docs/` (este repositorio): confirma y sube a la rama `feature/<nombre>`. Se fusiona en `main` al integrar la feature.
    ```sh
    cd docs
    git add -A && git commit -m "…" && git push
@@ -43,7 +43,7 @@ Cada versión publicada tiene su *Release* en GitHub, creada por el workflow `em
 **Número de versión** (provisional mientras [0036](preguntas/0036-numero-de-version-y-politica-de-versiones.md) siga abierta): uno solo para app y worker, en SemVer. Las versiones preliminares llevan sufijo numerado: `0.2.0-alpha.1`, `0.2.0-alpha.2`, `0.2.0-beta.1`, `0.2.0-rc.1`. Con sufijo, la *Release* es *pre-release* y no pasa a "Latest". Un número publicado no se reutiliza: un error se corrige con el siguiente.
 
 ### Publicar una versión
-1. En la rama de la versión, antes de integrarla en `develop`, sube el número y revisa el cambio. Si `develop` reúne varias versiones, hazlo en la última:
+1. En una rama `corte/<versión>` creada desde `develop`, sube el número y revisa el cambio:
    ```sh
    cd app
    npm run version:subir -- 0.2.0-alpha.1
